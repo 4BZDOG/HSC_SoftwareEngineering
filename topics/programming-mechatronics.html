@@ -495,7 +495,7 @@ DARK_BELOW = <span class="str">20000</span>               <span class="cm"># fou
           <p><strong>ADC formula:</strong> <code><strong>count = (measured voltage ÷ reference voltage) × 2<sup>n</sup></strong></code>, limited to a maximum of 2<sup>n</sup> − 1. Some textbooks use 2<sup>n</sup> − 1 as the multiplier, which changes the result by about one count.</p>
           <p><span class="eg"><em>A 10-bit ADC (1024 levels, counts 0 to 1023) with a 5 V reference measuring 2.5 V gives (2.5 ÷ 5) × 1024 = 512.</em></span> One count is 5 V ÷ 1024 ≈ 4.9 mV, the smallest change the ADC can notice. Software then uses the count to make decisions, for example switching on a cooling fan when a temperature crosses a threshold.</p>
 
-          <div data-mechlab="adc" class="lab">
+          <div data-lab="adc" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Analog-to-digital converter explorer</h4>
             <p class="lab-lead">See how the number of bits changes the count a program reads from a sensor. Enable JavaScript to use this tool. In short: an n-bit ADC has 2^n levels, so each step is the reference voltage divided by 2^n.</p>
@@ -578,7 +578,7 @@ print(safe_angles(<span class="str">200</span>, -<span class="str">20</span>))</
             </table>
           </div>
 
-          <div data-mechlab="arm" class="lab">
+          <div data-lab="arm" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Two-joint arm: degrees of freedom and limits</h4>
             <p class="lab-lead">Move two joints, set a target and switch joint limits on or off. Enable JavaScript to use this tool. In short: each independent joint is one degree of freedom, and limits written in code restrict where the end effector can go.</p>
@@ -734,7 +734,7 @@ REFUSED: gripper is open</code></pre>
             </table>
           </div>
 
-          <div data-mechlab="power" class="lab">
+          <div data-lab="power" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Power budget calculator</h4>
             <p class="lab-lead">Add up the current of each part, size the supply and estimate battery life. Enable JavaScript to use this tool. In short: total current is the sum of each part's current, the supply must cover the worst case plus a margin, and battery life is capacity divided by average current.</p>
@@ -1331,7 +1331,7 @@ IDLE + obstacle -> IDLE</code></pre>
 
           <div class="callout assessor"><strong>Assessor tip: “Outline” autonomous control</strong> Give the features as short, specific points and tie each to an example: a state machine keeps track of what the robot is doing, sensor fusion combines several sensors, and fallback logic stops the motors if a sensor fails. Distinguish <em>autonomous</em> (senses and decides for itself) from <em>automatic</em> (follows a fixed schedule). Two or three features, each with an example, is stronger than a list of six names.</div>
 
-          <div data-mechlab="fsm" class="lab">
+          <div data-lab="fsm" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">State machine: a pedestrian crossing</h4>
             <p class="lab-lead">Send events to a state machine and see which rule fires. Enable JavaScript to use this tool. In short: a controller is in one state, an event may move it to another state if a condition allows it, and it remembers things such as a pending request.</p>
@@ -1494,7 +1494,7 @@ set_angle(<span class="str">90</span>)   <span class="cm"># open the vent halfwa
           <h3>Driving a stepper motor</h3>
           <p>A stepper turns a fixed angle for each pulse from its driver. A common motor has a 1.8° step angle, so one revolution is 360 ÷ 1.8 = 200 steps and a 90° turn is 50 steps. Microstepping splits each step: with 16 microsteps a 90° turn is 800 pulses. The program counts pulses instead of reading a sensor, which is open loop control, so an overloaded motor can silently lose steps.</p>
 
-          <div data-mechlab="pwm" class="lab">
+          <div data-lab="pwm" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">PWM explorer</h4>
             <p class="lab-lead">Change the duty cycle of a PWM signal or the pulse width for a servo. Enable JavaScript to use this tool. In short: average voltage = duty cycle × supply voltage, and a servo angle is set by the width of a pulse repeated every 20 ms.</p>
@@ -1705,7 +1705,7 @@ P and I: (26.0, 100)</code></pre>
 
           <h3>Explore it: closed loop simulator</h3>
           <p>The simulator below runs a heated room under three controllers. It shows the ideas above with a heater instead of a vent: heat leaks out through the walls, and the controller decides how hard to run the heater.</p>
-          <div class="mech-sim" data-mech-sim>
+          <div class="mech-sim" data-lab="closed-loop">
             <p>This simulator needs JavaScript. Without it, the ideas are: an open loop heater runs at a fixed output and the room drifts when the weather changes; an on/off controller with a band keeps the room within a few degrees of the setpoint but switches on and off; a proportional controller settles a little away from the setpoint, and a larger Kp reduces that offset.</p>
           </div>
 
@@ -2338,7 +2338,7 @@ print(<span class="str">"mean"</span>, mean, <span class="str">"spread"</span>, 
   <script src="../js/topic-header.js?v=af48f2c4" defer></script>
   <script src="../js/anim.js?v=46a77ce0" defer></script>
   <script src="../js/labs.js?v=aaf76492" defer></script>
-  <script src="../js/pages/programming-mechatronics.js?v=1634fa3e" defer></script>
+  <script src="../js/pages/programming-mechatronics.js?v=178c5745" defer></script>
 
 </body>
 </html>

@@ -543,7 +543,7 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-ssa-lab]').forEach(build);
+    document.querySelectorAll('[data-lab="input-handling"]').forEach(build);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -701,10 +701,10 @@ function sha256(msg) {
   }
 
   function init2() {
-    document.querySelectorAll('[data-ssalab="hash"]').forEach(buildHash);
-    document.querySelectorAll('[data-ssalab="access"]').forEach(buildAccess);
-    document.querySelectorAll('[data-ssalab="concepts"]').forEach(buildConcepts);
-    document.querySelectorAll('[data-ssalab="vulns"]').forEach(buildVulns);
+    document.querySelectorAll('[data-lab="hash"]').forEach(buildHash);
+    document.querySelectorAll('[data-lab="access"]').forEach(buildAccess);
+    document.querySelectorAll('[data-lab="concepts"]').forEach(buildConcepts);
+    document.querySelectorAll('[data-lab="vulns"]').forEach(buildVulns);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init2); else init2();
 })();

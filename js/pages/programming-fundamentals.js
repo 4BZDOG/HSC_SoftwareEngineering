@@ -350,7 +350,7 @@
     apply();
   }
 
-  document.querySelectorAll('[data-pf-numlab]').forEach(build);
+  document.querySelectorAll('[data-lab="number-systems"]').forEach(build);
 })();
 
 /* Programming Fundamentals: labs built on the shared kit (css/labs.css, js/labs.js).
@@ -590,11 +590,11 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-pflab="float"]').forEach(buildFloat);
-    document.querySelectorAll('[data-pflab="structures"]').forEach(buildStructures);
-    document.querySelectorAll('[data-pflab="debug"]').forEach(buildDebug);
-    document.querySelectorAll('[data-pflab="errors"]').forEach(buildErrors);
-    document.querySelectorAll('[data-pflab="paradigms"]').forEach(buildParadigms);
+    document.querySelectorAll('[data-lab="float"]').forEach(buildFloat);
+    document.querySelectorAll('[data-lab="structures"]').forEach(buildStructures);
+    document.querySelectorAll('[data-lab="debug"]').forEach(buildDebug);
+    document.querySelectorAll('[data-lab="errors"]').forEach(buildErrors);
+    document.querySelectorAll('[data-lab="paradigms"]').forEach(buildParadigms);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

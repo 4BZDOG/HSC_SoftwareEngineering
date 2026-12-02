@@ -27,7 +27,7 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-sdlclab="phases"]').forEach(h => { try { buildPhases(h); } catch (e) { /* leave the static description in place */ } });
+    document.querySelectorAll('[data-lab="phases"]').forEach(h => { try { buildPhases(h); } catch (e) { /* leave the static description in place */ } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

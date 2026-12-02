@@ -372,8 +372,8 @@
   /* ══════════ Mount ══════════ */
 
   function mount() {
-    document.querySelectorAll('[data-auto-lab]').forEach(root => {
-      const kind = root.getAttribute('data-auto-lab');
+    document.querySelectorAll('[data-lab="linefit"], [data-lab="perceptron"]').forEach(root => {
+      const kind = root.getAttribute('data-lab');
       try {
         if (kind === 'linefit') buildLineFit(root);
         else if (kind === 'perceptron') buildPerceptron(root);
@@ -709,8 +709,8 @@
 
   function init() {
     const builders = { training: buildTraining, kmeans: buildKmeans, rl: buildRl, logistic: buildLogistic, bias: buildBias, aiml: buildAiMl, impact: buildImpact };
-    document.querySelectorAll('[data-autolab]').forEach(host => {
-      const b = builders[host.getAttribute('data-autolab')];
+    document.querySelectorAll(Object.keys(builders).map(k => '[data-lab="' + k + '"]').join(', ')).forEach(host => {
+      const b = builders[host.getAttribute('data-lab')];
       if (!b) return;
       try { b(host); } catch (e) { /* leave the static description in place */ }
     });
