@@ -50,7 +50,7 @@
   <!-- Theme init: prevents flash of wrong theme -->
   <script>(function(){try{var t=localStorage.getItem('hsc-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})()</script>
   <link rel="stylesheet" href="../css/styles.css?v=5e89f790" />
-  <link rel="stylesheet" href="../css/paper.css?v=2aaf77f8" />
+  <link rel="stylesheet" href="../css/paper.css?v=157ce134" />
   <link rel="stylesheet" href="../css/anim.css?v=a45ef57a" />
   <link rel="stylesheet" href="../css/labs.css?v=9bf5d06c" />
   <link rel="stylesheet" href="../css/pages/programming-fundamentals.css?v=130faeee" />
@@ -943,6 +943,10 @@ END name (parameters)</pre></td></tr></tbody></table></div><div class="callout w
             <li><svg viewBox="0 0 110 52" aria-hidden="true"><rect x="6" y="10" width="98" height="32" class="nd-box"/><line x1="16" y1="10" x2="16" y2="42" class="nd-line"/><line x1="94" y1="10" x2="94" y2="42" class="nd-line"/></svg>Subprogram</li>
           </ul>
           </div>
+          <div class="figure-notes">
+            <div><h5>What to notice</h5><ul><li>The terminator (rounded ends) marks the START and END of a flowchart.</li><li>The decision diamond has two labelled exits, such as Yes/No or True/False.</li><li>The subprogram symbol is a process rectangle with double sides, and it calls a subroutine that has its own flowchart.</li></ul></div>
+            <p class="figure-try"><strong>Try this</strong>Draw a flowchart that starts with a terminator, inputs a score, decides whether the score is 50 or more, outputs Pass or Fail, and ends with a terminator. Use only the five symbols in this key.</p>
+          </div>
         </figure>
 
         <figure class="figure">
@@ -1339,7 +1343,7 @@ None</code></pre></div><p><code>RETURN</code> also ends the subprogram immediate
 <h3>Logic Programming</h3>
           <p>Programs state facts and rules; the interpreter derives new facts through logical inference. Less common than imperative, but heavily used in artificial intelligence, constraint logic, and database query planning. Focus on "what" is true, not "how" to compute it.</p>
           
-          <div class="code-block my-large">
+          <div class="code-block">
             <div class="code-header"><span class="code-lang">Prolog — Logic Paradigm Lab</span></div>
             <pre><code>% NESA requires students to "define and edit facts" and "create, edit and remove rules"
 
