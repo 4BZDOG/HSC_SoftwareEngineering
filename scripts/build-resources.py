@@ -343,7 +343,7 @@ def build():
     page = f'''{head}{nav}  <!-- ── Page Header ── -->
   <header class="topic-header">
     <div class="topic-header-inner">
-      <nav class="topic-breadcrumb">
+      <nav class="topic-breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Home</a> <span>›</span>
         <span>Certified Resources</span>
       </nav>

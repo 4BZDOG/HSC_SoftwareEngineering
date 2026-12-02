@@ -58,10 +58,11 @@ BRAND_GLYPH = ('<svg class="brand-glyph" viewBox="0 0 24 24" aria-hidden="true" 
                '<path d="M14.5 4.5c2.1 0 2.9 1 2.9 2.7v2.1c0 1.3.6 2.2 2.1 2.7-1.5.5-2.1 1.4-2.1 2.7v2.1c0 1.7-.8 2.7-2.9 2.7"/></svg>')
 SITE_NAME = 'SoftEng Notes'
 NESA_URL = 'https://curriculum.nsw.edu.au/learning-areas/tas/software-engineering-11-12-2022'
-# The footer's "More from 4BZDOG" row: the sister site first, then the author's projects and this site's source.
+# The footer's "More from 4BZDOG" row: the sister sites first, then the author's projects and this site's source.
 # The sister site's script (HSC-Enterprise-Computing/scripts/site-chrome.py) mirrors this row; keep the two in step.
 MORE_LINKS = [
     ('Enterprise Computing Notes', 'https://4bzdog.github.io/HSC-Enterprise-Computing/'),
+    ('Computing Technology Notes', 'https://4bzdog.github.io/Computing-Technology-7-10/'),
     ('All projects', 'https://4bzdog.github.io/'),
     ('Source on GitHub', 'https://github.com/4BZDOG/HSC_SoftwareEngineering'),
 ]
