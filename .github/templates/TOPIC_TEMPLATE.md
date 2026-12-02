@@ -89,8 +89,8 @@ For structured emphasis aligned with assessment relevance:
 
 ```markdown
 <!-- Most critical to exam performance -->
-<div class="callout exam-tip">
-  <strong>HSC Exam Tip:</strong> [What will definitely be assessed]
+<div class="callout assessor">
+  <strong>Assessor tip:</strong> [What will definitely be assessed]
 </div>
 
 <!-- Strongly connected to syllabus -->

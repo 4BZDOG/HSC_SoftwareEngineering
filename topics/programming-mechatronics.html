@@ -273,7 +273,7 @@
             <li><strong>Trade-offs:</strong> higher up-front cost, specialist skills to design and repair, new failure modes (a sensor fault or software bug can make the machine act wrongly), safety risks where machines share space with people, and changes to the jobs people do.</li>
           </ul>
 
-          <div class="callout assessor"><strong>Exam tip: "Outline" an application</strong> An <em>outline</em> answer is brief and specific. Name the field and the system, then say what it <em>senses</em> and what it <em>does</em> in response, for example: "In agriculture, an irrigation controller reads a soil moisture sensor and switches a pump on when the soil is dry." Naming a real sensor and a real actuator earns more than a general statement such as "robots make farming easier".</div>
+          <div class="callout assessor"><strong>Assessor tip: “Outline” an application</strong> An <em>outline</em> answer is brief and specific. Name the field and the system, then say what it <em>senses</em> and what it <em>does</em> in response, for example: "In agriculture, an irrigation controller reads a soil moisture sensor and switches a pump on when the soil is dry." Naming a real sensor and a real actuator earns more than a general statement such as "robots make farming easier".</div>
         </section>
 
         <hr class="divider" />
@@ -353,7 +353,7 @@
             <p class="video-box-note">A beginner-friendly walkthrough of a <strong>microcontroller</strong> (the Arduino) — how to read inputs, drive outputs, and upload code to control hardware.</p>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Identify" hardware requirements</strong> An <em>identify</em> question wants the requirement named and linked to its effect on the code. A full answer says, for example: "The controller needs a microcontroller with an ADC and PWM pins; because it has only 2 KB of RAM, the program must use small data types and integer maths." Do not swap the terms: registers sit inside the CPU, RAM sits outside it (or beside it, on the same microcontroller chip), and the opcode is the part of an instruction that names the operation.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Identify” hardware requirements</strong> An <em>identify</em> question wants the requirement named and linked to its effect on the code. A full answer says, for example: "The controller needs a microcontroller with an ADC and PWM pins; because it has only 2 KB of RAM, the program must use small data types and integer maths." Do not swap the terms: registers sit inside the CPU, RAM sits outside it (or beside it, on the same microcontroller chip), and the opcode is the part of an instruction that names the operation.</div>
         </section>
 
         <hr class="divider" />
@@ -462,7 +462,7 @@ DARK_BELOW = <span class="str">20000</span>               <span class="cm"># fou
           <h3>Robotic grippers</h3>
           <p>A <strong>robotic gripper</strong> is the most common end effector. A parallel-jaw gripper closes two flat fingers, an angular gripper pivots them, a vacuum gripper holds smooth flat objects with suction, and a soft gripper uses flexible fingers for fragile items such as fruit. Other end effectors include a welding torch, a paint nozzle or a 3D printer's extruder. A gripper usually has one degree of freedom (open or close), and the code limits the grip force so it does not crush the part.</p>
 
-          <div class="callout assessor"><strong>Exam tip: "Identify and describe" devices</strong> For each device, give its name, what it measures or does, the kind of signal (digital or analog) or force it works with, and one system that uses it. For example: "A PIR sensor detects the infrared change caused by a moving person and outputs a digital signal; an automatic door uses it to open." Keep sensors (inputs), actuators (outputs) and end effectors (the tool) separate: a servo is an actuator, but the gripper it drives is the end effector.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Identify and describe” devices</strong> For each device, give its name, what it measures or does, the kind of signal (digital or analog) or force it works with, and one system that uses it. For example: "A PIR sensor detects the infrared change caused by a moving person and outputs a digital signal; an automatic door uses it to open." Keep sensors (inputs), actuators (outputs) and end effectors (the tool) separate: a servo is an actuator, but the gripper it drives is the end effector.</div>
         </section>
 
         <hr class="divider" />
@@ -765,7 +765,7 @@ REFUSED: gripper is open</code></pre>
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"The greenhouse controller draws about 60 mA, but the pump draws 400 mA when it runs. The pump was therefore given its own 12 V supply through a relay, so its start-up current cannot cause the microcontroller to reset."</em></div>
 
-          <div class="callout assessor"><strong>Exam tip: "Determine"</strong> A <em>determine</em> question expects a decision reached from evidence, so show your working. Write the formula, substitute the numbers with units, state the result, and say what it means for the design (for example, "670 mA, so a 1 A supply is needed, and the motors get their own supply"). Marks are lost for a bare number, for mixing mA with A, and for using peak current where the question asks about battery life.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Determine”</strong> A <em>determine</em> question expects a decision reached from evidence, so show your working. Write the formula, substitute the numbers with units, state the result, and say what it means for the design (for example, "670 mA, so a 1 A supply is needed, and the motors get their own supply"). Marks are lost for a bare number, for mixing mA with A, and for using peak current where the question asks about battery life.</div>
         </section>
 
         <hr class="divider" />
@@ -832,7 +832,7 @@ REFUSED: gripper is open</code></pre>
             <p class="figure-try"><strong>Try this</strong>Add a second servo for a side vent. Which pin would you use, and does the 5 V supply still have enough current?</p>
           </div>
         </figure>
-          <div class="callout assessor"><strong>Exam tip: use NESA's symbols</strong> The figure above is a block-level overview of what connects to what. When a question asks you to <em>draw a wiring diagram</em>, use the symbols in the NESA Course Specifications (p.24): capacitor, diode, resistor, 2-way and on/off switches, speaker, motor, LED, lightbulb, integrated circuit, voltage source, DC voltage source and amplifier, and clearly label any other component. All twelve are drawn in <a href="course-tools.html#mechatronics">Course Tools: Wiring Diagrams</a>.</div>
+          <div class="callout assessor"><strong>Assessor tip: use NESA's symbols</strong> The figure above is a block-level overview of what connects to what. When a question asks you to <em>draw a wiring diagram</em>, use the symbols in the NESA Course Specifications (p.24): capacitor, diode, resistor, 2-way and on/off switches, speaker, motor, LED, lightbulb, integrated circuit, voltage source, DC voltage source and amplifier, and clearly label any other component. All twelve are drawn in <a href="course-tools.html#mechatronics">Course Tools: Wiring Diagrams</a>.</div>
 
           <p><strong>Before power-on:</strong> check the diagram against the build with the power off; test continuity and polarity with a multimeter; connect grounds first; and add one part at a time, testing each.</p>
 
@@ -840,7 +840,7 @@ REFUSED: gripper is open</code></pre>
             <p><strong>Online Tool Suggestion:</strong> Try <strong>Tinkercad Circuits</strong> or <strong>Wokwi</strong> to develop wiring diagrams and simulate Arduino/ESP32 hardware connections virtually before building.</p>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Develop" a wiring diagram</strong> A <em>develop</em> answer produces the diagram, not only a description of it. Show every component with a labelled pin, mark the power and ground for each, show the separate motor supply and the common ground, and add a legend for the wire colours or line styles. Marks are lost for unlabelled pins, motors powered from a microcontroller pin, and missing grounds.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Develop” a wiring diagram</strong> A <em>develop</em> answer produces the diagram, not only a description of it. Show every component with a labelled pin, mark the power and ground for each, show the separate motor supply and the common ground, and add a legend for the wire colours or line styles. Marks are lost for unlabelled pins, motors powered from a microcontroller pin, and missing grounds.</div>
         </section>
 
         <hr class="divider" />
@@ -923,7 +923,7 @@ REFUSED: gripper is open</code></pre>
 END scanMenu</code></pre>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Determine" specialist requirements</strong> Tie each requirement to a specific user need, then to a design feature and how it would be tested. A weak answer says "it should be easy to use". A strong answer says: "A user with limited hand movement needs a single-switch input, so the controller scans options at an adjustable speed, and the design is tested with the user." Name the disability group only when the scenario does, and avoid assumptions about what a person can do.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Determine” specialist requirements</strong> Tie each requirement to a specific user need, then to a design feature and how it would be tested. A weak answer says "it should be easy to use". A strong answer says: "A user with limited hand movement needs a single-switch input, so the controller scans options at an adjustable speed, and the design is tested with the user." Name the disability group only when the scenario does, and avoid assumptions about what a person can do.</div>
         </section>
 
         <div class="quiz" data-quiz="mech-1"></div>
@@ -1107,7 +1107,7 @@ END avoidObstacles</code></pre>
           </div>
           <p>Steps 4 and 5 test the <em>boundary values</em>, where most decision errors hide. Order matters too: the closest range must be tested first, or a 12 cm reading would match the "slow down" rule and the robot would never reverse.</p>
 
-          <div class="callout assessor"><strong>Exam tip: "Develop", "modify" and "apply"</strong> Expect to write or complete an algorithm in NESA pseudocode or a flowchart. Keep the keywords in capitals with matching END words, use ← for assignment, nest a second IF inside the ELSE (one ENDIF for each IF), and label every branch of a decision. To <em>modify</em> an algorithm, say what the test showed, which line you changed and why the change should fix it. To <em>apply</em> it, trace it with the values the question gives. Show the trace table: it is the easiest way to earn and check marks.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Develop”, “modify” and “apply”</strong> Expect to write or complete an algorithm in NESA pseudocode or a flowchart. Keep the keywords in capitals with matching END words, use ← for assignment, nest a second IF inside the ELSE (one ENDIF for each IF), and label every branch of a decision. To <em>modify</em> an algorithm, say what the test showed, which line you changed and why the change should fix it. To <em>apply</em> it, trace it with the values the question gives. Show the trace table: it is the easiest way to earn and check marks.</div>
         </section>
 
         <hr class="divider" />
@@ -1242,7 +1242,7 @@ END thermostat</code></pre>
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"An open loop algorithm suits the greenhouse misting system, which runs for 30 seconds every hour, because exact humidity is not critical and it needs no sensor. The roof vent needs closed loop control: the algorithm reads the temperature, compares it with the 26 °C setpoint and adjusts the vent, so it corrects itself when the weather changes."</em></div>
 
-          <div class="callout assessor"><strong>Exam tip: "Explore" open and closed control</strong> An <em>explore</em> question is open, so cover the range rather than one example. Define each type, give an application of each, say what the closed loop adds (a sensor, a comparison and a correction), and weigh cost against accuracy. Name the parts of the loop for the scenario in the question: setpoint, sensor, error, controller, actuator. A common mistake is calling a system closed loop because it has a sensor, when the sensor's reading never changes what the actuator does.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Explore” open and closed control</strong> An <em>explore</em> question is open, so cover the range rather than one example. Define each type, give an application of each, say what the closed loop adds (a sensor, a comparison and a correction), and weigh cost against accuracy. Name the parts of the loop for the scenario in the question: setpoint, sensor, error, controller, actuator. A common mistake is calling a system closed loop because it has a sensor, when the sensor's reading never changes what the actuator does.</div>
         </section>
 
         <hr class="divider" />
@@ -1329,7 +1329,7 @@ IDLE + obstacle -> IDLE</code></pre>
           </div>
         </figure>
 
-          <div class="callout assessor"><strong>Exam tip: "Outline" autonomous control</strong> Give the features as short, specific points and tie each to an example: a state machine keeps track of what the robot is doing, sensor fusion combines several sensors, and fallback logic stops the motors if a sensor fails. Distinguish <em>autonomous</em> (senses and decides for itself) from <em>automatic</em> (follows a fixed schedule). Two or three features, each with an example, is stronger than a list of six names.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Outline” autonomous control</strong> Give the features as short, specific points and tie each to an example: a state machine keeps track of what the robot is doing, sensor fusion combines several sensors, and fallback logic stops the motors if a sensor fails. Distinguish <em>autonomous</em> (senses and decides for itself) from <em>automatic</em> (follows a fixed schedule). Two or three features, each with an example, is stronger than a list of six names.</div>
 
           <div data-mechlab="fsm" class="lab">
             <p class="lab-kicker">Try it</p>
@@ -1418,7 +1418,7 @@ IDLE + obstacle -> IDLE</code></pre>
             </table>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Design, develop and produce"</strong> Answers to a design-and-develop question follow the build order: requirements, design (subsystems, wiring, algorithm), development (code and tests) and evaluation against the requirements. Say which of the three domains (software control, mechanical, electronics and mathematics) each decision belongs to, and give a number or a test for each requirement so it can be checked. A vague requirement such as "keep the plants healthy" cannot be tested.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Design, develop and produce”</strong> Answers to a design-and-develop question follow the build order: requirements, design (subsystems, wiring, algorithm), development (code and tests) and evaluation against the requirements. Say which of the three domains (software control, mechanical, electronics and mathematics) each decision belongs to, and give a number or a test for each requirement so it can be checked. A vague requirement such as "keep the plants healthy" cannot be tested.</div>
         </section>
 
         <hr class="divider" />
@@ -2092,7 +2092,7 @@ stop_button.irq(trigger=Pin.IRQ_FALLING, handler=emergency_stop)</code></pre>
           </div>
           <p>The handler only switches the pump off and sets a flag. Updating a display inside a handler is slow and can fail, so the main loop does it. For a machine that can hurt someone, a software stop is not enough: a real emergency stop is also wired to cut the power to the actuators, so it works even if the program has crashed.</p>
 
-          <div class="callout assessor"><strong>Exam tip: "Design, develop and implement" a user interface</strong> Link every interface element to a user need and to a safety or usability reason. Include feedback (what the user sees or hears after each action), a manual override and an emergency stop, and say how the UI code stays separate from the control loop. Mention accessibility where the scenario suggests it: for example, not relying on colour alone for a fault.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Design, develop and implement” a user interface</strong> Link every interface element to a user need and to a safety or usability reason. Include feedback (what the user sees or hears after each action), a manual override and an emergency stop, and say how the UI code stays separate from the control loop. Mention accessibility where the scenario suggests it: for example, not relying on colour alone for a fault.</div>
         </section>
 
         <hr class="divider" />
@@ -2242,7 +2242,7 @@ print(<span class="str">"mean"</span>, mean, <span class="str">"spread"</span>, 
           </div>
           <p>A test log records the date, the test, the expected and actual result, and what was changed after a failure, so that anyone can see that the system was checked and how it improved.</p>
 
-          <div class="callout assessor"><strong>Exam tip: "Create and use" unit tests</strong> A full answer gives the test input, the <em>expected</em> output and the reason for choosing it, and covers a normal case, a boundary and an out-of-range case. State what is being tested (the algorithm, a sensor or an actuator) and how you would judge repeatability: repeat the test, record the results and compare the spread with a criterion set in advance. Do not write "test it and see if it works" without stating what "works" means.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Create and use” unit tests</strong> A full answer gives the test input, the <em>expected</em> output and the reason for choosing it, and covers a normal case, a boundary and an out-of-range case. State what is being tested (the algorithm, a sensor or an actuator) and how you would judge repeatability: repeat the test, record the results and compare the spread with a criterion set in advance. Do not write "test it and see if it works" without stating what "works" means.</div>
         </section>
 
       
