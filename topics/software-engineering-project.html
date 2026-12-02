@@ -50,7 +50,7 @@
   <!-- Theme init: prevents flash of wrong theme -->
   <script>(function(){try{var t=localStorage.getItem('hsc-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})()</script>
   <link rel="stylesheet" href="../css/styles.css?v=5e89f790" />
-  <link rel="stylesheet" href="../css/paper.css?v=2aaf77f8" />
+  <link rel="stylesheet" href="../css/paper.css?v=157ce134" />
   <link rel="stylesheet" href="../css/anim.css?v=a45ef57a" />
   <link rel="stylesheet" href="../css/labs.css?v=9bf5d06c" />
   <link rel="stylesheet" href="../css/gitlab.css?v=bae8f05c" />
@@ -225,7 +225,7 @@
 
         <div class="callout info"><strong>Running scenario: the Library Loans project</strong> The worked examples on this page follow one student project from first meeting to final review. A Year 12 student builds a loans and overdue system for the school library. The client is Mrs Chen, the teacher-librarian. Today loans are stamped on paper cards and she types up the overdue list by hand each Friday. The project runs for seven weeks (35 school days) and one student builds it. The people, dates and numbers are invented for practice, and each worked example can be reproduced with the tables and Python code shown.</div>
 
-        <div class="callout assessor"><strong>How this project relates to assessment</strong> Only facts NESA has published are stated here (checked 29 September 2026).
+        <div class="callout assessor"><strong>Assessor tip: how this project relates to assessment</strong> Only facts NESA has published are stated here (checked 29 September 2026).
           <ul>
             <li>There is <strong>no HSC practical exam or submitted major work</strong> for Software Engineering. The HSC exam is a single online written exam worth 80 marks (2 hours 30 minutes including 10 minutes reading time), with objective-response and short-answer items. Everything on this page can be examined there, including reading and completing a data dictionary, choosing and justifying a development approach, and interpreting test data. <a href="https://curriculum.nsw.edu.au/learning-areas/tas/software-engineering-11-12-2022/assessment/hsc-examinations" target="_blank" rel="noopener">NESA: HSC examination specifications ↗</a></li>
             <li>NESA does <strong>not</strong> publish a compulsory project task, weighting or length. Schools decide the number, type and weighting of school-based tasks, so the marking criteria for any project or documentation task come from <em>your school's</em> assessment notification.</li>
@@ -537,7 +537,7 @@ print(type(loans[0]["due"]).__name__)    # a real date, not text</code></pre>
             <p>Your school's assessment notification says which of these it marks. Use it alongside this checklist.</p>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Define" and "analyse" requirements</strong> Expect scenario questions such as <em>"Identify one functional and one non-functional requirement for the system described"</em> or <em>"Outline two constraints the developer must consider"</em>. A full-mark answer names the item <em>and</em> ties it to the scenario: <em>"Non-functional: search must return within 2 seconds for 10,000 titles (performance), because staff use it at a busy lunchtime desk."</em> Common mistakes are writing a feature ("has a search bar") as a non-functional requirement, giving a requirement that cannot be tested ("user friendly"), and confusing a <em>constraint</em> (a limit on the project, such as the deadline) with a <em>boundary</em> (a limit on the system's scope).</div>
+          <div class="callout assessor"><strong>Assessor tip: “Define” and “analyse” requirements</strong> Expect scenario questions such as <em>"Identify one functional and one non-functional requirement for the system described"</em> or <em>"Outline two constraints the developer must consider"</em>. A full-mark answer names the item <em>and</em> ties it to the scenario: <em>"Non-functional: search must return within 2 seconds for 10,000 titles (performance), because staff use it at a busy lunchtime desk."</em> Common mistakes are writing a feature ("has a search bar") as a non-functional requirement, giving a requirement that cannot be tested ("user friendly"), and confusing a <em>constraint</em> (a limit on the project, such as the deadline) with a <em>boundary</em> (a limit on the system's scope).</div>
         </section>
 
         <hr class="divider" />
@@ -895,7 +895,7 @@ python main.py</code></pre>
             </table>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Explore" the tools for developing solutions</strong> A short-answer item may give a stage (for example installation or maintenance) and a scenario, and ask you to <em>describe</em> what happens or <em>identify</em> the tool that fits. Name the tool or stage, then say what it produces or achieves for <em>this</em> project: <em>"A data dictionary lists each variable's type, size and validation, so the developer builds MemberId as an 8-character string and rejects anything else."</em> In NESA's 2025 HSC exam a data dictionary item asked students to complete every drop-down correctly for 3 marks, so learn the layout above. Common mistakes are treating debugging as the same thing as testing, and describing maintenance as "fixing bugs" only.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Explore” the tools for developing solutions</strong> A short-answer item may give a stage (for example installation or maintenance) and a scenario, and ask you to <em>describe</em> what happens or <em>identify</em> the tool that fits. Name the tool or stage, then say what it produces or achieves for <em>this</em> project: <em>"A data dictionary lists each variable's type, size and validation, so the developer builds MemberId as an 8-character string and rejects anything else."</em> In NESA's 2025 HSC exam a data dictionary item asked students to complete every drop-down correctly for 3 marks, so learn the layout above. Common mistakes are treating debugging as the same thing as testing, and describing maintenance as "fixing bugs" only.</div>
         </section>
 
         <hr class="divider" />
@@ -950,9 +950,9 @@ python main.py</code></pre>
           </div>
         </figure>
 
-          <div class="callout feature my-large">
+          <div class="callout tip">
 
-<h3>Case Study Matcher: Justifying Your Method</h3>
+<strong>Case study matcher: justifying your method</strong>
             <p>Be ready to <strong>justify</strong> the method chosen for a specific scenario. Use the interactive examples below to match the scenario to the best implementation method.</p>
 
             <details class="interactive-case">
@@ -1018,7 +1018,7 @@ python main.py</code></pre>
           </div>
           <p><strong>Justification:</strong> parallel is chosen because accuracy matters most and the volume of loans is small enough for double entry to be affordable. <strong>What would change the decision:</strong> if the school wanted the system in five libraries, a <em>pilot</em> in one library followed by a rollout would become the better choice, because parallel running in every library would be expensive.</p>
 
-          <div class="callout assessor"><strong>Exam tip: "Investigate" and justify a method</strong> Scenario questions give a situation and ask you to <em>identify</em> the method, or to <em>justify</em> or <em>compare</em> methods. Identify it, then give a reason drawn from the scenario, and mention what you give up. For a bank moving customer accounts to a new platform: <em>"Parallel: the old and new systems run together so any error in the new one can be caught against the old, which matters because account balances must be correct. The cost is double running and extra staff time."</em> Common mistakes are mixing up phased (split by module) with pilot (split by users), calling direct "the cheapest and best" without weighing its risk, and giving a definition with no link to the scenario.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Investigate” and justify a method</strong> Scenario questions give a situation and ask you to <em>identify</em> the method, or to <em>justify</em> or <em>compare</em> methods. Identify it, then give a reason drawn from the scenario, and mention what you give up. For a bank moving customer accounts to a new platform: <em>"Parallel: the old and new systems run together so any error in the new one can be caught against the old, which matters because account balances must be correct. The cost is double running and extra staff time."</em> Common mistakes are mixing up phased (split by module) with pilot (split by users), calling direct "the cheapest and best" without weighing its risk, and giving a definition with no link to the scenario.</div>
         </section>
 
         <div class="quiz" data-quiz="sep-1"></div>
@@ -1128,7 +1128,7 @@ python main.py</code></pre>
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"Waterfall suited the exam-results portal because its requirements were set by school policy and had to be approved before development. Its logical progression of steps produced clear documentation at each stage. The disadvantage was that a change the deputy principal requested during testing required the design to be revisited, delaying release by two weeks."</em></div>
 
-          <div class="callout assessor"><strong>Exam tip: "Research and use" Waterfall</strong> Expect to be given a project and asked to <em>identify</em> whether Waterfall suits it, to <em>outline</em> its stages, or to <em>compare</em> it with Agile. A full-mark answer links a feature to the scenario: <em>"The requirements for the ticket-scanning system were fixed by the council contract, so Waterfall's sign-off at each stage gave clear evidence of progress."</em> Then state a disadvantage in context: the client sees working software late, so a misunderstanding may not surface until testing. Common mistakes are listing the stages with no reference to the scenario, and calling Waterfall "old" or "bad" instead of naming the conditions in which it is the better choice.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Research and use” Waterfall</strong> Expect to be given a project and asked to <em>identify</em> whether Waterfall suits it, to <em>outline</em> its stages, or to <em>compare</em> it with Agile. A full-mark answer links a feature to the scenario: <em>"The requirements for the ticket-scanning system were fixed by the council contract, so Waterfall's sign-off at each stage gave clear evidence of progress."</em> Then state a disadvantage in context: the client sees working software late, so a misunderstanding may not surface until testing. Common mistakes are listing the stages with no reference to the scenario, and calling Waterfall "old" or "bad" instead of naming the conditions in which it is the better choice.</div>
         </section>
 
         <hr class="divider" />
@@ -1259,7 +1259,7 @@ print(round(velocity, 1), remaining, math.ceil(remaining / velocity))</code></pr
             </table>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Research and use" Agile</strong> Questions often ask you to <em>explain</em> why Agile suits a scenario, or to <em>compare</em> it with Waterfall. Tie each Including item to the scenario: the <em>rate</em> (a working version early), <em>tailoring</em> (short sprints, small team), the <em>iteration workflow</em> (plan, build, test, review) and the <em>scale</em> (small to medium). For a start-up food-ordering app: <em>"Agile suits it because the client can review working screens each sprint, so changes to the menu design are absorbed cheaply. The risk is scope growth without a fixed end date."</em> Common mistakes are saying Agile means "no planning or documentation", and stating a benefit without saying who gets the feedback.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Research and use” Agile</strong> Questions often ask you to <em>explain</em> why Agile suits a scenario, or to <em>compare</em> it with Waterfall. Tie each Including item to the scenario: the <em>rate</em> (a working version early), <em>tailoring</em> (short sprints, small team), the <em>iteration workflow</em> (plan, build, test, review) and the <em>scale</em> (small to medium). For a start-up food-ordering app: <em>"Agile suits it because the client can review working screens each sprint, so changes to the menu design are absorbed cheaply. The risk is scope growth without a fixed end date."</em> Common mistakes are saying Agile means "no planning or documentation", and stating a benefit without saying who gets the feedback.</div>
         </section>
 
         <hr class="divider" />
@@ -1345,7 +1345,7 @@ print(round(velocity, 1), remaining, math.ceil(remaining / velocity))</code></pr
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"WAgile is a hybrid model, so intervention is applied at planned gates rather than continuously. For the council permit system, requirements and the final security audit were Waterfall gates because the council must approve them, while the forms and dashboard were built in Agile sprints so staff feedback could shape them."</em></div>
 
-          <div class="callout assessor"><strong>Exam tip: "Research" WAgile</strong> WAgile is a <em>hybrid</em>: say which parts are Waterfall (planned gates, sign-offs, fixed early planning) and which are Agile (sprints, feedback between gates). Questions may ask you to <em>identify</em> a stage that would be a gate, or to <em>compare</em> the three approaches for a scenario. A strong answer names the gate, when it happens and who approves it, then names the sprint work between gates. The most common mistake is defining WAgile as "a bit of both" without saying where each half applies.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Research” WAgile</strong> WAgile is a <em>hybrid</em>: say which parts are Waterfall (planned gates, sign-offs, fixed early planning) and which are Agile (sprints, feedback between gates). Questions may ask you to <em>identify</em> a stage that would be a gate, or to <em>compare</em> the three approaches for a scenario. A strong answer names the gate, when it happens and who approves it, then names the sprint work between gates. The most common mistake is defining WAgile as "a bit of both" without saying where each half applies.</div>
 
           <div data-projlab="methods" class="lab">
             <p class="lab-kicker">Try it</p>
@@ -1652,7 +1652,7 @@ for name in tasks:
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"Working collaboratively raised the ethical issue of fair credit. The team logged each member's commits and tasks in the project board, so the final report acknowledged everyone's contribution accurately. When a stakeholder asked for data the app did not need, the team explained the privacy risk and collected only what the requirements justified."</em></div>
 
-          <div class="callout assessor"><strong>Exam tip: "Explore" social and ethical issues</strong> A short-answer item usually gives a scenario and asks you to <em>identify</em>, <em>describe</em> or <em>discuss</em> issues. Name the issue, say who is affected, and give a response. For a team app that uses a client's customer list: <em>"Privacy: the list contains personal information, so the team should collect only what is needed and store it securely, because the customers never agreed to wider use."</em> Cover all three settings (individual, collaborative, stakeholders) when the question asks for a range, and avoid vague words such as "unfair" or "unethical" without saying what should be done.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Explore” social and ethical issues</strong> A short-answer item usually gives a scenario and asks you to <em>identify</em>, <em>describe</em> or <em>discuss</em> issues. Name the issue, say who is affected, and give a response. For a team app that uses a client's customer list: <em>"Privacy: the list contains personal information, so the team should collect only what is needed and store it securely, because the customers never agreed to wider use."</em> Cover all three settings (individual, collaborative, stakeholders) when the question asks for a range, and avoid vague words such as "unfair" or "unethical" without saying what should be done.</div>
         </section>
 
         <hr class="divider" />
@@ -1730,7 +1730,7 @@ for name in tasks:
             </table>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Explore" communication issues</strong> Expect questions that give a client situation, such as a client who keeps changing requirements or never attends reviews, and ask you to <em>describe</em> how the developer should respond. Name the technique from the syllabus (involving and empowering the client, enabling feedback, or negotiating) and show it in action: <em>"The developer offers two options with their time cost so the client decides, and records the choice."</em> Common mistakes are answering with a generic "communicate more" and treating negotiating as saying no.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Explore” communication issues</strong> Expect questions that give a client situation, such as a client who keeps changing requirements or never attends reviews, and ask you to <em>describe</em> how the developer should respond. Name the technique from the syllabus (involving and empowering the client, enabling feedback, or negotiating) and show it in action: <em>"The developer offers two options with their time cost so the client decides, and records the choice."</em> Common mistakes are answering with a generic "communicate more" and treating negotiating as saying no.</div>
         </section>
 
         <hr class="divider" />
@@ -1803,7 +1803,7 @@ for name in tasks:
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"Quality was assured by agreeing measurable criteria with the librarian, such as a two-second load time, and checking them continually through automated tests and fortnightly demonstrations. Storing only a student's name and ID helped the system comply with the Australian Privacy Principles."</em></div>
 
-          <div class="callout assessor"><strong>Exam tip: "Investigate" quality assurance</strong> Cover all three parts: criteria, continual checking and compliance. A question may ask you to <em>outline</em> two ways a team could quality assure a scenario, or to <em>explain</em> why testing only at the end is risky. A full-mark answer states a measurable criterion (for example, a page loads within 2 seconds), a stage at which it is checked, and a law or standard where relevant. Common mistakes are treating QA as "testing at the end" and naming legislation without saying what the developer must do because of it.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Investigate” quality assurance</strong> Cover all three parts: criteria, continual checking and compliance. A question may ask you to <em>outline</em> two ways a team could quality assure a scenario, or to <em>explain</em> why testing only at the end is risky. A full-mark answer states a measurable criterion (for example, a page loads within 2 seconds), a stage at which it is checked, and a law or standard where relevant. Common mistakes are treating QA as "testing at the end" and naming legislation without saying what the developer must do because of it.</div>
         </section>
 
         <hr class="divider" />
@@ -1897,7 +1897,7 @@ for name in tasks:
 
           <p><strong>Show a model and explain how it shaped your code.</strong> Example: the structure chart named Borrowing, Returning and Search as separate modules, so the code has <code>issue_loan()</code>, <code>return_book()</code> and <code>search_by_title()</code> in separate files. A change to the search then cannot break the loan rules.</p>
 
-          <div class="callout assessor"><strong>Exam tip: "Demonstrate" the use of modelling tools</strong> Exam items ask you to <em>construct</em>, <em>complete</em> or <em>interpret</em> a diagram, so use NESA's symbols exactly. NESA's HSC familiarisation questions include a structure chart true/false item, and the marker feedback on the 2025 class diagram question asked for appropriate symbols. Label every data flow and every decision branch, number the processes in a DFD, and do not draw a data store or internal process on a Level 0 diagram. Common mistakes are drawing a flowchart when a structure chart was asked for, and joining two external entities directly.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Demonstrate” the use of modelling tools</strong> Exam items ask you to <em>construct</em>, <em>complete</em> or <em>interpret</em> a diagram, so use NESA's symbols exactly. NESA's HSC familiarisation questions include a structure chart true/false item, and the marker feedback on the 2025 class diagram question asked for appropriate symbols. Label every data flow and every decision branch, number the processes in a DFD, and do not draw a data store or internal process on a Level 0 diagram. Common mistakes are drawing a flowchart when a structure chart was asked for, and joining two external entities directly.</div>
         </section>
 
         <hr class="divider" />
@@ -1991,7 +1991,7 @@ print(hash_password("same") == hash_password("same"))</code></pre>
             <li><strong>Speed of development.</strong> A well-chosen framework and database supply common features (routing, sessions, migrations), so effort goes into the client's actual problem.</li>
           </ul>
 
-          <div class="callout assessor"><strong>Exam tip: "Explain" the contribution of the back end</strong> "Explain" needs a cause and an effect. State the back-end feature, then the result for the project: <em>"Parameterised queries stop user input from being run as SQL, so an attacker cannot read or delete records through a form field, which protects the client's data and avoids a costly breach."</em> Cover the Including items the question names, and give one concrete example for each. Common mistakes are describing what a back end is instead of what it contributes, and giving a list of technologies with no reason for choosing them.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Explain” the contribution of the back end</strong> "Explain" needs a cause and an effect. State the back-end feature, then the result for the project: <em>"Parameterised queries stop user input from being run as SQL, so an attacker cannot read or delete records through a form field, which protects the client's data and avoids a costly breach."</em> Cover the Including items the question names, and give one concrete example for each. Common mistakes are describing what a back end is instead of what it contributes, and giving a list of technologies with no reason for choosing them.</div>
         </section>
 
         <div class="quiz" data-quiz="sep-2"></div>
@@ -2154,7 +2154,7 @@ Success: 'The Great Gatsby' issued to Alice Chen.</code></pre></div>
             </table>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Design, construct and implement"</strong> Where a question describes part of a project and asks how the developer should proceed, link your answer to the <em>development approach</em> in the scenario. Say what is designed, how it is built and checked, and how it reaches the client: <em>"Using Agile, the developer builds the loan module first as a working increment with unit tests, demonstrates it to the client, then adds search in the next sprint."</em> Code questions in the exam are answered in Python in an online editor, so practise writing and running short programs. Marker feedback on the 2025 paper asked for code that runs, correct indentation, and functions that are defined before they are called.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Design, construct and implement”</strong> Where a question describes part of a project and asks how the developer should proceed, link your answer to the <em>development approach</em> in the scenario. Say what is designed, how it is built and checked, and how it reaches the client: <em>"Using Agile, the developer builds the loan module first as a working increment with unit tests, demonstrates it to the client, then adds search in the next sprint."</em> Code questions in the exam are answered in Python in an online editor, so practise writing and running short programs. Marker feedback on the 2025 paper asked for code that runs, correct indentation, and functions that are defined before they are called.</div>
         </section>
 
         <hr class="divider" />
@@ -2591,7 +2591,7 @@ MAX_LOANS = 6
             <li><strong>Tag releases</strong> (<code>git tag -a v1.0</code>) so the exact version the client tested can always be recovered.</li>
           </ul>
 
-          <div class="callout assessor"><strong>Exam tip: "Implement" version control</strong> Be ready to <em>describe</em> or <em>explain</em> how version control helps in a scenario, or to order or match commands. Tie each idea to the scenario: <em>"Working on a branch meant the developer could try a new search without risking the working version, and the commit history let them go back when it failed."</em> Know the difference between a <strong>commit</strong> (a saved version), a <strong>branch</strong> (a line of work), a <strong>merge</strong> (joining branches) and a <strong>repository</strong> (the project with its history). Common mistakes are treating version control as a backup only, and mixing up Git (the tool) with GitHub (a hosting service).</div>
+          <div class="callout assessor"><strong>Assessor tip: “Implement” version control</strong> Be ready to <em>describe</em> or <em>explain</em> how version control helps in a scenario, or to order or match commands. Tie each idea to the scenario: <em>"Working on a branch meant the developer could try a new search without risking the working version, and the commit history let them go back when it failed."</em> Know the difference between a <strong>commit</strong> (a saved version), a <strong>branch</strong> (a line of work), a <strong>merge</strong> (joining branches) and a <strong>repository</strong> (the project with its history). Common mistakes are treating version control as a backup only, and mixing up Git (the tool) with GitHub (a hosting service).</div>
         </section>
 
         <hr class="divider" />
@@ -2609,8 +2609,8 @@ MAX_LOANS = 6
             <li><strong>Outsourcing:</strong> use an existing service or library for a hard, non-core part, such as a payment provider or a login service.</li>
           </ul>
 
-          <div class="callout feature my-large">
-            <h4>"Buy vs. Build" Decision Guide</h4>
+          <div class="callout tip">
+            <strong>"Buy vs. Build" decision guide</strong>
             <p>For a large difficulty, such as implementing secure logins, weigh up whether to build it yourself or outsource it:</p>
             <div class="table-wrap"><table class="decision-table">
               <tr><th>Factor</th><th>Build (In-House)</th><th>Buy / Outsource (Third-Party)</th></tr>
@@ -2654,7 +2654,7 @@ MAX_LOANS = 6
             </table>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Explore" strategies for difficulties</strong> You may be given a difficulty and asked to <em>identify</em> or <em>describe</em> a strategy, or to <em>discuss</em> whether to build or outsource. Match the strategy to the problem (a code fault suits peers or a code review; an unfamiliar library suits official documentation; a security-critical component may suit outsourcing) and add a risk or a check: <em>"test the online solution in isolation and acknowledge its source"</em>. Common mistakes are naming a strategy without saying how it would help in this case, and treating outsourcing as always better or always worse.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Explore” strategies for difficulties</strong> You may be given a difficulty and asked to <em>identify</em> or <em>describe</em> a strategy, or to <em>discuss</em> whether to build or outsource. Match the strategy to the problem (a code fault suits peers or a code review; an unfamiliar library suits official documentation; a security-critical component may suit outsourcing) and add a risk or a check: <em>"test the online solution in isolation and acknowledge its source"</em>. Common mistakes are naming a strategy without saying how it would help in this case, and treating outsourcing as always better or always worse.</div>
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"When the calendar display failed on mobile, the official library documentation showed the configuration option I had missed. A peer's code review then found that dates were stored in UTC but displayed without converting to Sydney time. Outsourcing payments to Stripe avoided building a secure payment system myself, which would have been a significant security risk."</em></div>
         </section>
@@ -2710,7 +2710,7 @@ MAX_LOANS = 6
             <li><strong>Simplicity:</strong> no feature on the screen that a first-time volunteer does not need.</li>
           </ul>
 
-          <div class="callout assessor"><strong>Exam tip: "Propose" an innovative solution</strong> "Propose" means to put forward an idea and support it. Give the idea, the evidence or need behind it, the UI choices and one benefit and one risk. If asked to <em>construct</em> a screen design in the online drawing or screen design tool, label each element and keep to the storyboard and wireframe conventions. Common mistakes are proposing a feature with no link to a need, and describing a prototype without saying what testing it showed.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Propose” an innovative solution</strong> "Propose" means to put forward an idea and support it. Give the idea, the evidence or need behind it, the UI choices and one benefit and one risk. If asked to <em>construct</em> a screen design in the online drawing or screen design tool, label each element and keep to the storyboard and wireframe conventions. Common mistakes are proposing a feature with no link to a need, and describing a prototype without saying what testing it showed.</div>
         </section>
 
         <div class="quiz" data-quiz="sep-3"></div>
@@ -3254,7 +3254,7 @@ print("sum() :", round(timeit.timeit(lambda: sum(data), number=100), 3))</code><
             </table>
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Use" an optimisation technique</strong> The exam refers to <em>language-dependent</em> optimisation, so name a feature of the language (for example a list comprehension or a built-in function in Python) and say what it improves (speed, memory or clarity). NESA's 2025 HSC exam included a question on session management and code efficiency (Q20). A full-mark answer gives the technique, the code, and the reason it is better, and it does not change the output. Common mistakes are describing a general idea such as "use fewer loops" with no Python feature, and forgetting to say how you would know the change helped.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Use” an optimisation technique</strong> The exam refers to <em>language-dependent</em> optimisation, so name a feature of the language (for example a list comprehension or a built-in function in Python) and say what it improves (speed, memory or clarity). NESA's 2025 HSC exam included a question on session management and code efficiency (Q20). A full-mark answer gives the technique, the code, and the reason it is better, and it does not change the output. Common mistakes are describing a general idea such as "use fewer loops" with no Python feature, and forgetting to say how you would know the change helped.</div>
         </section>
 
         <hr class="divider" />
@@ -3335,7 +3335,7 @@ print(sum(1 for r in before if r &lt;= 3), "of", len(before), "rated 3 or lower 
           </div>
           <p>Finally, <strong>respond</strong> to the people who gave the feedback: report what changed, what did not, and why. Record each item in the process diary or a feedback log.</p>
 
-          <div class="callout assessor"><strong>Exam tip: "Analyse and respond" to feedback</strong> Analysis means finding the pattern and its cause, then deciding. Give the evidence (how many users, how large the effect), the cause, the response and how you would check it worked: <em>"Five of eight users could not find the loan history, so the button was moved to the main menu and the task was retested with three new users."</em> Common mistakes are listing comments without analysing them, acting on every comment equally, and ignoring feedback outside the original scope instead of scheduling it.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Analyse and respond” to feedback</strong> Analysis means finding the pattern and its cause, then deciding. Give the evidence (how many users, how large the effect), the cause, the response and how you would check it worked: <em>"Five of eight users could not find the loan history, so the button was moved to the main menu and the task was retested with three new users."</em> Common mistakes are listing comments without analysing them, acting on every comment equally, and ignoring feedback outside the original scope instead of scheduling it.</div>
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"Analysis of feedback from eight users showed that five struggled to find the loan history, so the navigation was redesigned and retested; average ease-of-use rose from 3.1 to 4.4. A request for a dark theme was acknowledged but scheduled for a later version because it did not affect core functionality."</em></div>
         </section>
@@ -3536,11 +3536,11 @@ FAILED (failures=1)</code></pre></div>
             </table>
           </div>
 
-          <div class="callout exam-tip">
-            <strong>Exam Tip — Evaluation vs Testing</strong> Many students confuse <em>testing</em> with <em>evaluation</em>. Testing verifies that the software works correctly (does it match expected outputs?). Evaluation assesses whether the completed solution meets the original client requirements and broader criteria such as usability, security, and maintainability. Your evaluation must explicitly reference the requirements from Phase 1, because those are the criteria "effective" is judged against.
+          <div class="callout assessor">
+            <strong>Assessor tip: evaluation vs testing</strong> Many students confuse <em>testing</em> with <em>evaluation</em>. Testing verifies that the software works correctly (does it match expected outputs?). Evaluation assesses whether the completed solution meets the original client requirements and broader criteria such as usability, security, and maintainability. Your evaluation must explicitly reference the requirements from Phase 1, because those are the criteria "effective" is judged against.
           </div>
 
-          <div class="callout assessor"><strong>Exam tip: "Evaluate" and "develop a test plan"</strong> Questions in this area often supply a test data table or a short function and ask you to <em>complete</em> expected outputs, <em>identify</em> which data is boundary or path data, or <em>compare</em> actual and expected results. NESA's familiarisation questions include a 3-mark test-data table item. For an "evaluate" question, give a judgement (for example "largely effective"), name the criteria, use evidence from the results, and state at least one limitation. In a test table, write the expected result from the <em>requirement</em>, not from what the code happens to output. Common mistakes are testing only normal data, choosing boundary values that are not at the edge, and writing an evaluation that only describes what was built.</div>
+          <div class="callout assessor"><strong>Assessor tip: “Evaluate” and “develop a test plan”</strong> Questions in this area often supply a test data table or a short function and ask you to <em>complete</em> expected outputs, <em>identify</em> which data is boundary or path data, or <em>compare</em> actual and expected results. NESA's familiarisation questions include a 3-mark test-data table item. For an "evaluate" question, give a judgement (for example "largely effective"), name the criteria, use evidence from the results, and state at least one limitation. In a test table, write the expected result from the <em>requirement</em>, not from what the code happens to output. Common mistakes are testing only normal data, choosing boundary values that are not at the edge, and writing an evaluation that only describes what was built.</div>
         </section>
 
       
