@@ -17,7 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Theme Toggle ── */
   const THEME_KEY = 'hsc-theme';
-  const saved = localStorage.getItem(THEME_KEY) ||
+  let stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch {}
+  const saved = stored ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', saved);
 
@@ -1321,6 +1323,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let frag = null, last = 0, m;
       pattern.lastIndex = 0;
       while ((m = pattern.exec(text))) {
+        if (m[0] === '') { pattern.lastIndex++; continue; }   // an empty glossary gives an empty pattern: step past it, never loop
         const hit = lookup.get(m[0].toLowerCase());
         if (!hit || (hit.exact && m[0] !== hit.exact)) continue;
         if (used.has(hit.id)) continue;

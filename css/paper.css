@@ -251,7 +251,7 @@
 :root[data-theme] .topic-header-inner { position: relative; z-index: 2; }
 
 :root[data-theme] .hero { padding-bottom: clamp(9rem, 19vw, 17rem); margin-bottom: 0; }
-:root[data-theme] .hero h1 { color: var(--pc-ink); text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+:root[data-theme] .hero h1 { color: var(--pc-ink); text-shadow: 0 1px 0 rgba(255,255,255,.5); text-wrap: balance; }
 :root[data-theme] .hero h1 span {
   color: var(--pc-terracotta);
   background: none;
@@ -1046,6 +1046,10 @@
   }
   :root[data-theme] .nav-links > li > a,
   :root[data-theme] .nav-dropdown-btn {
+    box-sizing: border-box;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
     border-radius: 999px;
     padding: .42rem .9rem;
     font-size: .86rem;
@@ -1098,7 +1102,7 @@
 :root[data-theme] .nav-dropdown-menu {
   border: 0;
   border-radius: 10px;
-  padding: .45rem;
+  padding: .4rem;
   background: var(--pc-cream);
   background-image: var(--pc-grain);
   transform-origin: top center;
@@ -1441,8 +1445,12 @@
 :root[data-theme] .topic-header-inner > p { max-width: 62ch; text-wrap: pretty; }
 :root[data-theme] .topic-header-meta { gap: .5rem; align-items: center; }
 :root[data-theme] .topic-header-meta > .meta-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 2.1rem;
   border-radius: 6px;
-  padding: .38rem .75rem;
+  padding: 0 .75rem;
   font-size: .78rem;
   border: 0;
   background: var(--pc-cream);
@@ -2937,7 +2945,7 @@ section[id], h3[id^="tool-"] { scroll-margin-top: 90px; }
 .topic-hero-icon {
   flex: none;
   display: grid; place-items: center;
-  width: 68px; height: 68px;
+  width: 64px; height: 64px;
   border-radius: 16px;
   background: var(--stock);
   color: var(--on-stock);
@@ -3438,7 +3446,7 @@ a.footer-brand:hover .footer-logo { transform: rotate(-6deg); }
     grid-template-areas: "crumb crumb" "title viz" "desc viz" "meta viz" "stats stats" "parts parts" "map map";
   }
   :root[data-theme] .topic-header-inner > .topic-title-row { grid-area: title; }
-  :root[data-theme] .topic-header-inner > .topic-viz { grid-area: viz; align-self: center; margin-top: 0; transform: rotate(.8deg); }
+  :root[data-theme] .topic-header-inner > .topic-viz { grid-area: viz; align-self: center; margin-top: 0; transform: rotate(.8deg); transform-origin: 100% 0; }
   :root[data-theme] .topic-header-inner > .topic-stats { grid-area: stats; }
   :root[data-theme] .topic-header-inner > .topic-parts { grid-area: parts; }
   :root[data-theme] .topic-header-inner > .topic-map-link { grid-area: map; justify-self: start; }
@@ -3743,7 +3751,6 @@ a.footer-brand:hover .footer-logo { transform: rotate(-6deg); }
   :root[data-theme] .nav-links > li.nav-dropdown:not(.nav-dropdown-y11):not(.nav-dropdown-y12)::before {
     content: ''; position: absolute; left: -.25rem; top: 24%; bottom: 24%; width: 1px; background: var(--pc-rule-strong); opacity: .9;
   }
-  :root[data-theme] .nav-dropdown-menu { width: max-content; min-width: 270px; max-width: min(440px, 92vw); }
 }
 .nav-dropdown-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
@@ -3873,8 +3880,9 @@ a.hours-seg:hover { background: color-mix(in srgb, var(--stock) 30%, var(--pc-sh
 
 /* ── Shared page frame ─────────────────────────────────────────
    One left edge and one right edge for the bar, hero, home sections, topic header, page and footer,
-   and one bar height. This block is the same on the sister site (HSC Enterprise Computing Notes, in
-   css/theme.css): change both together. Content width is the frame less a gutter each side. */
+   and one bar height. This block is the same on the three sister sites (HSC Software Engineering Notes,
+   this file; HSC Enterprise Computing Notes and Computing Technology 7-10 Notes, css/theme.css):
+   change all three together. Content width is the frame less a gutter each side. */
 :root { --frame: 1280px; --frame-pad: 1.5rem; --bar-h: 64px; }
 @media (min-width: 1400px) { :root { --frame-pad: 2rem; } }
 @media (min-width: 1680px) { :root { --frame: 1520px; } }

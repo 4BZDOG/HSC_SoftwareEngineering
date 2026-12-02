@@ -175,6 +175,8 @@
     (def.type === 'dfd' ? drawDFD : drawStructure)(el, def);
     const s = el.querySelector('svg');
     if (s && def.alt) s.setAttribute('aria-label', def.alt);
+    // Wide diagrams scroll inside their figure on phones instead of shrinking the text
+    if (s) s.style.minWidth = Math.round(s.viewBox.baseVal.width) + 'px';
   }
 
   function mountAll() { document.querySelectorAll('.nesa-diagram[data-diagram]').forEach(mount); }
