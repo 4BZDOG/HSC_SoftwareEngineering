@@ -337,9 +337,9 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-ooplab="objects"]').forEach(buildObjects);
-    document.querySelectorAll('[data-ooplab="features"]').forEach(buildFeatures);
-    document.querySelectorAll('[data-ooplab="tests"]').forEach(buildTestKinds);
+    document.querySelectorAll('[data-lab="objects"]').forEach(buildObjects);
+    document.querySelectorAll('[data-lab="features"]').forEach(buildFeatures);
+    document.querySelectorAll('[data-lab="tests"]').forEach(buildTestKinds);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

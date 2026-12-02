@@ -302,7 +302,7 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-mech-sim]').forEach(build);
+    document.querySelectorAll('[data-lab="closed-loop"]').forEach(build);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -548,11 +548,11 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-mechlab="power"]').forEach(buildPower);
-    document.querySelectorAll('[data-mechlab="pwm"]').forEach(buildPwm);
-    document.querySelectorAll('[data-mechlab="adc"]').forEach(buildAdc);
-    document.querySelectorAll('[data-mechlab="arm"]').forEach(buildArm);
-    document.querySelectorAll('[data-mechlab="fsm"]').forEach(buildFsm);
+    document.querySelectorAll('[data-lab="power"]').forEach(buildPower);
+    document.querySelectorAll('[data-lab="pwm"]').forEach(buildPwm);
+    document.querySelectorAll('[data-lab="adc"]').forEach(buildAdc);
+    document.querySelectorAll('[data-lab="arm"]').forEach(buildArm);
+    document.querySelectorAll('[data-lab="fsm"]').forEach(buildFsm);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

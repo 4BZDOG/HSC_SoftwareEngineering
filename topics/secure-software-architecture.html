@@ -624,7 +624,7 @@ tampering detected at entry 1</code></pre>
 
           <div class="callout success"><strong>HSC writing sample</strong> <em>"Authentication confirms who a user is, for example through a password and an authenticator code, while authorisation decides what that user may do, such as allowing only teachers to edit marks. Accountability links every action to a user through audit logs, so misuse can be traced."</em></div>
 
-          <div data-ssalab="concepts" class="lab">
+          <div data-lab="concepts" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Which security concept?</h4>
             <p class="lab-lead">Practise naming confidentiality, integrity, availability, authentication, authorisation and accountability. Enable JavaScript to use this tool. In short: authentication is who you are, authorisation is what you may do, and accountability is proof of what you did.</p>
@@ -836,7 +836,7 @@ False
           </div>
           <p>The tampered order fails verification even though the attacker kept the original tag. The comparison uses <code>hmac.compare_digest</code> so the check itself does not leak information through timing (see the side channel section).</p>
 
-          <div data-ssalab="hash" class="lab">
+          <div data-lab="hash" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Hashing and salting</h4>
             <p class="lab-lead">Compute SHA-256 hashes, change one letter, and see why a unique salt protects passwords. Enable JavaScript to use this tool. In short: a hash is a one-way fingerprint, any change gives a completely different hash, and a unique salt stops equal passwords having equal hashes.</p>
@@ -1490,7 +1490,7 @@ SQL sent: SELECT surname, mark FROM students WHERE surname = ? with ("O'Brien",)
             <li>Column and table names cannot be parameters, so the last lines use an <strong>allowlist</strong> for the sort column and fall back to a safe default.</li>
           </ol>
 
-          <div class="ssa-lab" data-ssa-lab>
+          <div class="ssa-lab" data-lab="input-handling">
             <p><strong>Input handling lab.</strong> This interactive tester needs JavaScript. Without it, read the two programs above: the string-built query returns every student for the input <code>' OR '1'='1</code>, and the parameterised query returns none.</p>
           </div>
 
@@ -1983,7 +1983,7 @@ after 15 minutes: True</code></pre>
           </div>
           <p>Attempts 6 and 7 are refused without even checking the password, and after 15 minutes the account works again. There is a trade-off to evaluate: an attacker can deliberately lock a victim out by failing on purpose (a denial of service against one user). Designers reduce this with a temporary rather than permanent lock, rate limiting by client as well as by account, and multi-factor authentication, which makes password guessing pointless.</p>
 
-          <div data-ssalab="access" class="lab">
+          <div data-lab="access" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Who is allowed to do what?</h4>
             <p class="lab-lead">Send requests as different users and see 401, 403 and 200 responses and an audit log. Enable JavaScript to use this tool. In short: 401 means the user is not authenticated, 403 means authenticated but not authorised, and the server must check on every request.</p>
@@ -2127,7 +2127,7 @@ print(db.execute(<span class="str">"SELECT balance FROM accounts"</span>).fetcho
 
           <div class="callout assessor"><strong>Assessor tip: “Design, develop and implement” secure user action controls</strong> For each vulnerability, use the same four-part pattern: <em>name it</em>, <em>say how the attack works in this scenario</em>, <em>give the specific fix</em> and <em>say why the fix works</em>. For example: <em>"XSS: an attacker posts a comment containing a script. Encoding the comment with html.escape before display means the browser shows it as text instead of running it."</em> Keep the pairs straight: XSS is fixed by output encoding, CSRF by anti-forgery tokens and <code>SameSite</code>, open redirects by an allowlist, race conditions by atomic operations or locks, broken authentication by hashing, lockout, MFA and secure sessions. Frequent errors are swapping XSS and CSRF, saying "validate the input" as the only fix for every vulnerability, and describing an attack without saying which part of the code allowed it.</div>
 
-          <div data-ssalab="vulns" class="lab">
+          <div data-lab="vulns" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Which vulnerability is it?</h4>
             <p class="lab-lead">Practise naming SQL injection, XSS, CSRF, broken authentication, race conditions and invalid redirects. Enable JavaScript to use this tool. In short: look at where input is trusted, where actions happen without a token, and where a check and an update are separate steps.</p>
@@ -2511,6 +2511,6 @@ False False</code></pre>
   <script src="../js/topic-header.js?v=af48f2c4" defer></script>
   <script src="../js/anim.js?v=46a77ce0" defer></script>
   <script src="../js/labs.js?v=aaf76492" defer></script>
-  <script src="../js/pages/secure-software-architecture.js?v=ca923e50" defer></script>
+  <script src="../js/pages/secure-software-architecture.js?v=71320209" defer></script>
 </body>
 </html>

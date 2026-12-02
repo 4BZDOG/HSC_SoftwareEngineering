@@ -1418,7 +1418,7 @@ with_gst(Item, Total) :- price(Item, P), Total is P * 11 / 10.
 % Query:  ?- with_gst(book, T).
 % Answer: T = 28.05</code></pre></div><p>The first three give the same 44.0. The Prolog query asks about one item (25.50 with GST is 28.05) because a logic program answers questions rather than running steps. What differs between the paradigms is how you think about the problem.</p><div class="table-wrap"><table><thead><tr><th>Paradigm</th><th>Core idea</th><th>You describe…</th><th>Suits</th><th>Python support</th></tr></thead><tbody><tr><td>Imperative</td><td>Commands that change state step by step</td><td>How to do it</td><td>Scripts, control code, most beginner programs</td><td>Loops, assignment, functions</td></tr><tr><td>Object-oriented</td><td>Objects bundle data with the methods that use it</td><td>Things and what they can do</td><td>Large programs modelling real entities</td><td>Classes, inheritance</td></tr><tr><td>Logic</td><td>Facts and rules; the engine infers answers</td><td>What is true</td><td>Rule-based problems, knowledge bases</td><td>Not built in; libraries exist</td></tr><tr><td>Functional</td><td>Pure functions, no changing state</td><td>What to compute</td><td>Data transformation, easy-to-test code</td><td>Lambda, comprehensions, <code>map</code></td></tr></tbody></table></div><p><strong>Try this:</strong> add a fourth price with the imperative version, then with each of the others. Which was easiest to change? Which is easiest to test on its own? Write two sentences on which paradigm you would choose for a rule-based timetable checker and why.</p><div class="callout assessor"><strong>Assessor tip: “Experiment” and paradigm questions</strong> Paradigm questions usually give you a short piece of code or a situation and ask you to <em>identify</em> the paradigm or <em>compare</em> two. Justify with a feature visible in the code: a class and methods (object-oriented), a loop changing a variable (imperative), facts and rules with no loop (logic), or a pure function with no side effects (functional). A common mistake is saying Python is &ldquo;only&rdquo; one paradigm; it supports several.</div>
 
-          <div data-pflab="paradigms" class="lab">
+          <div data-lab="paradigms" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Which programming paradigm?</h4>
             <p class="lab-lead">Practise recognising object-oriented, imperative, logic and functional code. Enable JavaScript to use this tool. In short: objects bundle data and methods, imperative code is a list of commands, logic code states facts and rules, and functional code applies functions.</p>
@@ -1534,7 +1534,7 @@ print(f"{-20 &amp; 0xFF:08b}")          # 11101100
 print(int("11110110", 2) - 256)     # -10</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">Output</span></div><pre><code>11111011
 -5
 11101100
--10</code></pre></div><p>In Python, <code>&amp; 0xFF</code> keeps only the lowest eight bits, which is what an 8-bit store would keep. Subtracting 256 (2<sup>8</sup>) from a pattern whose sign bit is 1 gives its signed value.</p><h3>Explore it: number base and two&rsquo;s complement workbench</h3><p>Use the workbench to check your own conversions. Type a number in any base, or click the bits, and it shows the working. Try &minus;5, then <code>127</code> with the <strong>Add 1</strong> button to see overflow, then open the self-check at the bottom.</p><div class="pf-numlab" data-pf-numlab>
+-10</code></pre></div><p>In Python, <code>&amp; 0xFF</code> keeps only the lowest eight bits, which is what an 8-bit store would keep. Subtracting 256 (2<sup>8</sup>) from a pattern whose sign bit is 1 gives its signed value.</p><h3>Explore it: number base and two&rsquo;s complement workbench</h3><p>Use the workbench to check your own conversions. Type a number in any base, or click the bits, and it shows the working. Try &minus;5, then <code>127</code> with the <strong>Add 1</strong> button to see overflow, then open the self-check at the bottom.</p><div class="pf-numlab" data-lab="number-systems">
             <p>This workbench needs JavaScript. Without it, use the worked examples above: for a negative number write the positive value in binary, invert every bit, then add 1; to read a pattern whose left-hand bit is 1, invert, add 1 and put a minus sign in front.</p>
           </div><details class="pf-check"><summary>Quick self-check: two&rsquo;s complement</summary><ol><li>Write &minus;7 as a 4-bit two&rsquo;s complement number.</li><li>What decimal number is <code>10011010</code> in 8-bit two&rsquo;s complement?</li><li>What is the range of a 6-bit two&rsquo;s complement number?</li></ol><p><strong>Answers.</strong> (1) 7 = <code>0111</code>; invert to <code>1000</code>; add 1 to get <code>1001</code>. (2) The sign bit is 1: invert to <code>01100101</code>, add 1 to get <code>01100110</code> = 102, so the value is <strong>&minus;102</strong>. (3) &minus;2<sup>5</sup> to 2<sup>5</sup> &minus; 1, which is &minus;32 to 31.</p></details>
 
@@ -1601,7 +1601,7 @@ print(int("11110110", 2) - 256)     # -10</code></pre></div><div class="code-blo
 
           <div class="callout info"><strong>Scenario</strong> A canteen app stores <code>price = 0.1 + 0.2</code> as a float and shows $0.30000000000000004. Storing the price as an integer number of cents (<code>30</code>) avoids the rounding error.</div>
 
-          <div data-pflab="float" class="lab">
+          <div data-lab="float" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Single precision floating point explorer</h4>
             <p class="lab-lead">See the 32 stored bits of a decimal number and the value that is really kept. Enable JavaScript to use this tool. In short: a single precision float has 1 sign bit, 8 exponent bits and 23 fraction bits, and most decimal fractions such as 0.1 cannot be stored exactly.</p>
@@ -2086,7 +2086,7 @@ print(table.get("Dev"), table.get("Ava"), table.get("Zed"))
 print(table.slots[0])</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">Output</span></div><pre><code>55 72 None
 [['Ava', 72], ['Dev', 55]]</code></pre></div><div class="callout assessor"><strong>Assessor tip: “Implement”</strong> An <em>implement</em> question wants working code or precise pseudocode for a structure, not only its definition. Show how items are added and retrieved (<code>append</code>/<code>pop</code> for a stack, index for an array, key for a hash table) and what happens at the edges: popping an empty stack, an index past the end, a missing key. State which structure you chose and why.</div>
 
-          <div data-pflab="structures" class="lab">
+          <div data-lab="structures" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Data structure playground</h4>
             <p class="lab-lead">Use a stack, a hash table and a binary search tree. Enable JavaScript to use this tool. In short: a stack is last in, first out; a hash table turns a key into a slot number; and a binary search tree sends smaller values left and larger values right.</p>
@@ -2318,7 +2318,7 @@ print(average([80, 70, 90]))</code></pre></div><div class="code-block"><div clas
 (Pdb) p i, total
 (2, 70)</code></pre></div><div class="callout assessor"><strong>Assessor tip: “Use” debugging tools</strong> Say what the tool does <em>and</em> what you would look for with it. &ldquo;A breakpoint pauses the program at line 4 so I can read the value of <code>total</code> before it changes&rdquo; earns more than &ldquo;a breakpoint stops the program.&rdquo; Match the tool to the fault: a watch for a variable that changes unexpectedly, single-line stepping to see which branch runs, debugging output where no debugger is available.</div>
 
-          <div data-pflab="debug" class="lab">
+          <div data-lab="debug" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Debugger: find the bug</h4>
             <p class="lab-lead">Set a breakpoint, step through a program and read the watched variables. Enable JavaScript to use this tool. In short: a breakpoint pauses the program, stepping runs one line at a time and a watch shows how a variable changes.</p>
@@ -2437,7 +2437,7 @@ print(len(tests), "tests run,", failed, "failed")</code></pre></div><div class="
 mark2 = 80
 average = mark1 + mark2 / 2
 print(average)</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">Output</span></div><pre><code>110.0</code></pre></div><p>The expected answer is 75.0. Division is done before addition, so Python calculates <code>70 + (80 / 2)</code>. The cause is <strong>operator precedence</strong>; the fix is brackets: <code>(mark1 + mark2) / 2</code>. Other common causes of logic errors are off-by-one loops, the wrong comparison operator (<code>&lt;</code> for <code>&lt;=</code>), a variable not reset before a loop, and a condition that can never be true.</p><h3>Spot the error</h3><details class="pf-check"><summary>Classify each fault, then check</summary><ol><li><code>while count &lt; 10</code> with no colon.</li><li>A loop that adds prices but starts <code>total</code> at 1.</li><li><code>names[len(names)]</code> to get the last name.</li><li><code>age = input("Age: ")</code> followed by <code>age + 1</code>.</li></ol><p><strong>Answers.</strong> (1) Syntax error: missing colon. (2) Logic error: the run is fine but every total is one too high. (3) Runtime error (<code>IndexError</code>): the last index is <code>len(names) - 1</code>. (4) Runtime error (<code>TypeError</code>): <code>input</code> returns a string; convert with <code>int()</code>.</p></details>
-          <div data-pflab="errors" class="lab">
+          <div data-lab="errors" class="lab">
             <p class="lab-kicker">Try it</p>
             <h4 class="lab-title">Syntax, logic or runtime error?</h4>
             <p class="lab-lead">Practise naming the type of error in a program. Enable JavaScript to use this tool. In short: a syntax error stops the program before it starts, a runtime error stops it part way and a logic error gives wrong results without stopping.</p>
@@ -2542,6 +2542,6 @@ print(average)</code></pre></div><div class="code-block"><div class="code-header
   <script src="../js/topic-header.js?v=af48f2c4" defer></script>
   <script src="../js/anim.js?v=46a77ce0" defer></script>
   <script src="../js/labs.js?v=aaf76492" defer></script>
-  <script src="../js/pages/programming-fundamentals.js?v=e0cdc3b9" defer></script>
+  <script src="../js/pages/programming-fundamentals.js?v=eb8cff94" defer></script>
 </body>
 </html>

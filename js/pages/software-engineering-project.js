@@ -472,7 +472,7 @@
   };
 
   function build(host) {
-    const mode = MODES[host.getAttribute('data-sep-lab')] || MODES.all;
+    const mode = MODES[host.getAttribute('data-lab')] || MODES.all;
     host.replaceChildren();
     host.classList.add('sep-lab--ready');
     host.append(el('h4', null, mode.title));
@@ -529,7 +529,7 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-sep-lab]').forEach(build);
+    document.querySelectorAll(Object.keys(MODES).filter(k => k !== 'all').map(k => '[data-lab="' + k + '"]').join(', ')).forEach(build);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -692,8 +692,8 @@
 
   function init() {
     const builders = { reqs: buildReqs, impl: buildImpl, matrix: buildMatrix, methods: buildMethods, backup: buildBackup };
-    document.querySelectorAll('[data-projlab]').forEach(host => {
-      const kind = host.getAttribute('data-projlab');
+    document.querySelectorAll(Object.keys(builders).concat('git').map(k => '[data-lab="' + k + '"]').join(', ')).forEach(host => {
+      const kind = host.getAttribute('data-lab');
       try {
         if (kind === 'git') GitLab.build(host, { title: 'Git sandbox: branches, merges and conflicts', lead: 'Make commits, create a branch for a feature, switch back and merge. Change the same file on two branches to see a merge conflict, then resolve it by deciding which version is right.', files: ['library.py', 'tests.py', 'README.md'] });
         else if (builders[kind]) builders[kind](host);

@@ -348,7 +348,7 @@
     renderB();
   }
 
-  document.querySelectorAll('.web-widget[data-web="css-cascade"]').forEach(host => {
+  document.querySelectorAll('.web-widget[data-lab="css-cascade"]').forEach(host => {
     try { build(host); } catch (e) { /* leave the static fallback in place */ }
   });
 })();
@@ -591,12 +591,12 @@
   }
 
   function init() {
-    document.querySelectorAll('[data-weblab="protocols"]').forEach(buildProtocols);
-    document.querySelectorAll('[data-weblab="ip"]').forEach(buildIp);
-    document.querySelectorAll('[data-weblab="perf"]').forEach(buildPerf);
-    document.querySelectorAll('[data-weblab="responsive"]').forEach(buildResponsive);
-    document.querySelectorAll('[data-weblab="git"]').forEach(h => GitLab.build(h, { files: ['index.html', 'style.css', 'app.py'] }));
-    document.querySelectorAll('[data-weblab="sql"]').forEach(h => { try { buildSql(h); } catch (e) { /* leave the static description in place */ } });
+    document.querySelectorAll('[data-lab="protocols"]').forEach(buildProtocols);
+    document.querySelectorAll('[data-lab="ip"]').forEach(buildIp);
+    document.querySelectorAll('[data-lab="perf"]').forEach(buildPerf);
+    document.querySelectorAll('[data-lab="responsive"]').forEach(buildResponsive);
+    document.querySelectorAll('[data-lab="git"]').forEach(h => GitLab.build(h, { files: ['index.html', 'style.css', 'app.py'] }));
+    document.querySelectorAll('[data-lab="sql"]').forEach(h => { try { buildSql(h); } catch (e) { /* leave the static description in place */ } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
