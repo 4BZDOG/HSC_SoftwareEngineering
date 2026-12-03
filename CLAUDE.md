@@ -73,3 +73,6 @@ Software Engineering, Enterprise Computing and Computing Technology 7-10 are one
 
 ## Copyright
 Syllabus text and Course Specifications are © NESA, used under NESA's licence for NSW teachers' non-commercial educational use; acknowledge NESA as the source. Write examples, quizzes and prose originally.
+
+## Deployment
+`.github/workflows/deploy.yml` copies only public files (`index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `og-image.png`, `topics/`, `css/`, `js/`) into `_site/` and uploads that, as on the sister sites. `resources/` (including NESA's Course Specifications PDF), `scripts/`, `diagrams/`, `.claude/`, `.github/` and the Markdown notes are never published, and the workflow fails if a PDF reaches `_site/`. Link to files in `resources/` on GitHub (as the topic pages' "Syllabus mapping" links do), not on the site. `sitemap.xml` is edited by hand when a page is added.
