@@ -4,7 +4,9 @@
    on screen, expanded, for a moment. Stored only in this browser.
    ============================================================ */
 (() => {
+  /* site-config:start: this site's storage key. The three sister sites share an origin, so each uses its own prefix. */
   const KEY = 'hsc-seen-v1';
+  /* site-config:end */
   const DWELL_MS = 1200;
 
   const load = () => {
@@ -84,7 +86,6 @@
       const arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→';
       btn.append(arrow);
     }
-
 
     // Header meter
     const meta = document.querySelector('.topic-header-meta');

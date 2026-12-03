@@ -1,8 +1,43 @@
 /* ============================================================
-   HSC Software Engineering Notes — Main JS
+   Notes site: main JS
+   Navigation, theme, collapsible parts and sections, contents
+   sheet, lightbox, glossary popovers. Vanilla JS, no dependencies.
+   Shared by the three sister sites: everything outside the
+   site-config block is identical on all three
+   (scripts/shared-files.json, scripts/shared_files.py).
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+
+  /* site-config:start: this site's own values. The three sister sites share an origin, so every
+     storage key starts with the site's prefix. EFFECTS switches on the paper skin's motion effects. */
+  const THEME_KEY = 'hsc-theme';
+  const PART_KEY = 'hsc-parts';
+  const COLLAPSE_KEY = 'hsc-collapsed';
+  const EFFECTS = { diagramReveal: true, pointer: true, parallax: true };   // the paper skin's motion
+
+  /* NESA Software Engineering 11–12 outcomes, shown when hovering an outcome chip */
+  const OUTCOME_TEXT = {
+    'SE-11-01': 'Describes methods used to plan, develop and engineer software solutions',
+    'SE-11-02': 'Explains how structural elements are used to develop programming code',
+    'SE-11-03': 'Describes how current hardware, software and emerging technologies influence the development of software engineering solutions',
+    'SE-11-04': 'Applies safe and secure practices to collect, use and store data',
+    'SE-11-05': 'Describes the social, ethical and legal implications of software engineering on the individual, society and the environment',
+    'SE-11-06': 'Applies tools and resources to design, develop, manage and evaluate software',
+    'SE-11-07': 'Implements safe and secure programming solutions',
+    'SE-11-08': 'Applies language structures to refine code',
+    'SE-11-09': 'Manages and documents the development of a software project',
+    'SE-12-01': 'Justifies methods used to plan, develop and engineer software solutions',
+    'SE-12-02': 'Applies structural elements to develop programming code',
+    'SE-12-03': 'Analyses how current hardware, software and emerging technologies influence the development of software engineering solutions',
+    'SE-12-04': 'Evaluates practices to safely and securely collect, use and store data',
+    'SE-12-05': 'Explains the social, ethical and legal implications of software engineering on the individual, society and the environment',
+    'SE-12-06': 'Justifies the selection and use of tools and resources to design, develop, manage and evaluate software',
+    'SE-12-07': 'Designs, develops and implements safe and secure programming solutions',
+    'SE-12-08': 'Tests and evaluates language structures to refine code',
+    'SE-12-09': 'Applies methods to manage and document the development of a software project'
+  };
+  /* site-config:end */
 
   /* ── Skip Link (Accessibility) ── */
   const mainContent = document.querySelector('.main-content, .content-body, main');
@@ -16,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ── Theme Toggle ── */
-  const THEME_KEY = 'hsc-theme';
   let stored = null;
   try { stored = localStorage.getItem(THEME_KEY); } catch {}
   const saved = stored ||
@@ -69,28 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
       vt.finished.finally(() => root.classList.remove('theme-transition'));
     });
   });
-
-  /* NESA Software Engineering 11–12 outcomes, shown when hovering an outcome chip */
-  const OUTCOME_TEXT = {
-    'SE-11-01': 'Describes methods used to plan, develop and engineer software solutions',
-    'SE-11-02': 'Explains how structural elements are used to develop programming code',
-    'SE-11-03': 'Describes how current hardware, software and emerging technologies influence the development of software engineering solutions',
-    'SE-11-04': 'Applies safe and secure practices to collect, use and store data',
-    'SE-11-05': 'Describes the social, ethical and legal implications of software engineering on the individual, society and the environment',
-    'SE-11-06': 'Applies tools and resources to design, develop, manage and evaluate software',
-    'SE-11-07': 'Implements safe and secure programming solutions',
-    'SE-11-08': 'Applies language structures to refine code',
-    'SE-11-09': 'Manages and documents the development of a software project',
-    'SE-12-01': 'Justifies methods used to plan, develop and engineer software solutions',
-    'SE-12-02': 'Applies structural elements to develop programming code',
-    'SE-12-03': 'Analyses how current hardware, software and emerging technologies influence the development of software engineering solutions',
-    'SE-12-04': 'Evaluates practices to safely and securely collect, use and store data',
-    'SE-12-05': 'Explains the social, ethical and legal implications of software engineering on the individual, society and the environment',
-    'SE-12-06': 'Justifies the selection and use of tools and resources to design, develop, manage and evaluate software',
-    'SE-12-07': 'Designs, develops and implements safe and secure programming solutions',
-    'SE-12-08': 'Tests and evaluates language structures to refine code',
-    'SE-12-09': 'Applies methods to manage and document the development of a software project'
-  };
 
   /* ── Transform Outcome Subtitles to Badges ── */
   document.querySelectorAll('.outcome-subtitle').forEach(el => {
@@ -286,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ── Scroll-triggered diagram reveal ── */
-  (() => {
+  if (EFFECTS.diagramReveal) (() => {
     const blocks = document.querySelectorAll('.figure');
     if (!blocks.length) return;
     if (!('IntersectionObserver' in window) ||
@@ -408,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ── Cursor spotlight + subtle 3D tilt on cards ── */
-  if (window.matchMedia('(hover: hover)').matches) {
+  if (EFFECTS.pointer && window.matchMedia('(hover: hover)').matches) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const MAX_TILT = 5; // degrees
 
@@ -467,7 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ── Hero parallax on scroll ── */
-  (() => {
+  if (EFFECTS.parallax) (() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const hero = document.querySelector('.hero');
     if (!hero) return;
@@ -604,7 +616,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Collapsible Major Part Blocks ── */
   (function () {
-    const PART_KEY = 'hsc-parts';
     const pageKey = window.location.pathname;
 
     function getState() {
@@ -672,7 +683,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Collapsible Syllabus Sections ── */
   (function () {
-    const COLLAPSE_KEY = 'hsc-collapsed';
     const pageKey = window.location.pathname;
 
     function getState() {
@@ -994,9 +1004,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       init() {
-        // Every figure with a drawn diagram gets a real "Enlarge" button.
+        // Every figure with a drawn diagram (Mermaid SVG, NESA diagram or inline SVG) gets an "Enlarge" button.
         document.querySelectorAll('.figure-canvas:not(.figure-canvas--trace)').forEach(canvas => {
-          if (!canvas.querySelector('.mermaid, .nesa-diagram, .anim-still, [data-anim]') || canvas.classList.contains('figure-canvas--anim')) return;
+          // Still diagrams (js/anim.js) draw after this runs, so they are matched by their marker, not their <svg>
+          if (!canvas.querySelector('.mermaid, .nesa-diagram, svg, .anim-still, [data-anim]') || canvas.classList.contains('figure-canvas--anim')) return;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'figure-zoom';

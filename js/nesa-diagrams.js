@@ -1,9 +1,11 @@
 /* ============================================================
    NESA modelling diagrams: structure charts and data flow diagrams
-   drawn with the symbols in the NESA Software Engineering Course
-   Specifications (pp. 5–7). Mermaid has no notation for data and
-   flag couples, repetition arcs or open-ended data stores, so these
-   are drawn here as SVG from data in js/nesa-diagram-data.js.
+   drawn with the symbols in the site's NESA Course Specifications.
+   Mermaid has no notation for data and flag couples, repetition arcs
+   or open-ended data stores, so these are drawn here as SVG from data
+   in js/nesa-diagram-data.js. Symbol proportions are set per site in
+   the site-config block (each course's specification draws them a
+   little differently).
 
    Markup: <div class="nesa-diagram" data-diagram="key"></div>
    ============================================================ */
@@ -111,7 +113,9 @@
   }
 
   /* ── Data flow diagrams ─────────────────────────────────── */
+  /* site-config:start: DFD symbol sizes, as this course's Course Specifications draw them */
   const SIZE = { process: 46, entityW: 118, entityH: 48, storeW: 136, storeH: 34 };
+  /* site-config:end */
 
   // Point on a node's outline in the direction of (tx, ty).
   function edgePoint(n, tx, ty) {
@@ -146,7 +150,10 @@
       const bx = 0.25 * x1 + 0.5 * cx + 0.25 * x2, by = 0.25 * y1 + 0.5 * cy + 0.25 * y2;
       const nx = -(b.y - a.y) / len * Math.sign(bend || 1), ny = (b.x - a.x) / len * Math.sign(bend || 1);
       const lx = bx + nx * 12, ly = by + ny * 12;
-      const t = label(flows, lx + (f.dx || 0), ly + (f.dy || 0) + 4, f.label, 'nd-flow-label', Math.abs(nx) > 0.5 ? (nx > 0 ? 'start' : 'end') : 'middle');
+      // `at: [x, y]` (with optional `anchor`) places the label exactly; otherwise it sits just outside the curve
+      const t = f.at
+        ? label(flows, f.at[0], f.at[1] + 4, f.label, 'nd-flow-label', f.anchor || 'middle')
+        : label(flows, lx + (f.dx || 0), ly + (f.dy || 0) + 4, f.label, 'nd-flow-label', Math.abs(nx) > 0.5 ? (nx > 0 ? 'start' : 'end') : 'middle');
       t.setAttribute('paint-order', 'stroke');
     });
 

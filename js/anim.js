@@ -11,6 +11,11 @@
             This file loads each scene a page uses on demand.
    Guide:   .claude/skills/add-animation.md
 
+   Shared by the three sister sites: everything outside the
+   site-config block is identical on all three (scripts/shared-files.json).
+   Shapes added for Enterprise Computing notation sit under "EC extensions";
+   s.link() also takes `straight` and `both`.
+
    Conventions for scene authors
    · Build everything in setup(s). Keep references on s (s.bank = …),
      never in variables outside the scene: setup runs again on
@@ -27,6 +32,10 @@
   const NS = 'http://www.w3.org/2000/svg';
   const DEFS = {};
   const KIT = {};
+  /* site-config:start: smallest text sizes in the diagrams. text: default label size;
+     monoStep: how much smaller class-box members are; numR, num: step-number dot radius and text. */
+  const TEXT = { text: 12.5, monoStep: 1, numR: 9, num: 10.5 };
+  /* site-config:end */
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   const self = document.currentScript;
   const SRC = self ? self.src.split('?')[0] : '';
@@ -422,6 +431,8 @@
   };
   const FILLED = new Set(['grin', 'shock']);
   const NODE_TONES = { terminator: 'teal', decision: 'mustard-t', io: 'blush-t', subprogram: 'sheet', entity: 'sheet' };
+  const SF_SHAPES = ['sf-document', 'sf-storage', 'sf-display', 'sf-manual', 'sf-input', 'sf-tape', 'sf-cloud'];
+  SF_SHAPES.forEach(k => { NODE_TONES[k] = 'sky-t'; });      // system flowchart symbols share one tone
   const DARK_TONES = ['teal', 'terra', 'sage', 'plum'];      // text in --pa-on
   const LIGHT_TONES = ['mustard', 'blush', 'sky'];           // text stays dark in both themes
 
@@ -663,7 +674,7 @@
 
     // Speech bubble pointing at (0, 0); the body sits above (or below with o.below).
     bubble(parent, o = {}) {
-      const size = o.size || 12.5;
+      const size = o.size || TEXT.text;
       const lines = String(o.text).split('\n');
       const w = o.w || this.measure(o.text, size, o.mono) + 26;
       const hh = lines.length * size * 1.3 + 16;
@@ -740,7 +751,9 @@
        fills with a cut shadow. Shapes: process, terminator, decision, io,
        subprogram (flowcharts); entity, circle, store (DFDs); card (free). */
     node(parent, o) {
-      const w = o.w || 150, hh = o.h || 44, shape = o.shape || 'process';
+      const shape = o.shape || 'process';
+      let w = o.w || 150, hh = o.h || 44;
+      if (shape === 'sf-tape') w = hh = Math.max(w, hh);      // a circle with a tail
       // Each symbol has its own colour, so a reader learns the notation by colour too
       const tone = o.tone || NODE_TONES[shape] || 'paper';
       const g = this.g(parent, 'pa-node is-' + shape, { x: o.x || 0, y: o.y || 0 });
@@ -762,6 +775,8 @@
           this.el('path', { d: `M${x0 + 30} ${y0} V${hh / 2}`, class: 'pa-outline-line' }, art);
           this.text(g, o.id, { x: x0 + 15, y: 0, valign: 'middle', cls: 'pa-node-t pa-strong', size: o.size || 14 });
         }
+      } else if (EC_SHAPES[shape]) {
+        EC_SHAPES[shape].call(this, art, { x0, y0, x1: w / 2, y1: hh / 2, w, h: hh, cls, tone });
       } else {
         const rx = shape === 'terminator' ? hh / 2 : shape === 'card' ? 10 : 3;
         this.el('rect', { x: x0, y: y0, width: w, height: hh, rx, class: cls }, art);
@@ -769,10 +784,11 @@
       }
       if (o.text != null) {
         const tx = shape === 'store' && o.id ? 15 : 0;
+        const ty = EC_LABEL_DY[shape] ? EC_LABEL_DY[shape](w, hh) : 0;
         const ink = o.on || DARK_TONES.includes(tone) ? ' pa-on' : LIGHT_TONES.includes(tone) ? ' pa-ink-fixed' : '';
-        g.label = this.text(g, o.text, { x: tx, y: 0, valign: 'middle', cls: 'pa-node-t' + ink + (o.cls ? ' ' + o.cls : ''), size: o.size || 14, lh: 1.25 });
+        g.label = this.text(g, o.text, { x: tx, y: ty, valign: 'middle', cls: 'pa-node-t' + ink + (o.cls ? ' ' + o.cls : ''), size: o.size || 14, lh: 1.25 });
       }
-      g.box = { x: o.x || 0, y: o.y || 0, w, h: hh, shape };
+      g.box = { x: o.x || 0, y: o.y || 0, w, h: hh, shape: shape === 'sf-tape' ? 'circle' : shape };
       return g;
     },
 
@@ -790,8 +806,10 @@
     // `via` points or `curve` (a bend in px, for DFD flows) are given.
     link(parent, a, b, o = {}) {
       const from = o.from || 'bottom', to = o.to || 'top';
-      const p0 = Array.isArray(a) ? a : this.port(a, from, o.fromOff || 0);
-      const p1 = Array.isArray(b) ? b : this.port(b, to, o.toOff || 0);
+      const mid = n => (Array.isArray(n) ? n : [n.box.x, n.box.y]);
+      // EC: `straight` joins the two shapes' outlines with one straight (diagonal) line
+      const p0 = Array.isArray(a) ? a : o.straight ? this.rim(a, mid(b)) : this.port(a, from, o.fromOff || 0);
+      const p1 = Array.isArray(b) ? b : o.straight ? this.rim(b, mid(a)) : this.port(b, to, o.toOff || 0);
       let d, pts = [p0];
       if (o.curve) {
         const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
@@ -801,6 +819,7 @@
         pts = [p0, [(p0[0] + 2 * cx + p1[0]) / 4, (p0[1] + 2 * cy + p1[1]) / 4], p1];
       } else {
         if (o.via) pts.push(...o.via);
+        else if (o.straight) { /* p0 to p1 direct */ }
         else {
           const v0 = from === 'top' || from === 'bottom', v1 = to === 'top' || to === 'bottom';
           if (v0 && v1 && p0[0] !== p1[0]) { const my = o.mid != null ? o.mid : (p0[1] + p1[1]) / 2; pts.push([p0[0], my], [p1[0], my]); }
@@ -811,7 +830,7 @@
         pts.push(p1);
         d = 'M' + pts.map(p => `${r2(p[0])} ${r2(p[1])}`).join(' L');
       }
-      const path = this.el('path', { d, class: 'pa-link' + (o.dashed ? ' is-dashed' : '') + (o.cls ? ' ' + o.cls : ''), 'marker-end': o.head === false ? null : `url(#${o.marker || 'pa-arrow'})` }, parent);
+      const path = this.el('path', { d, class: 'pa-link' + (o.dashed ? ' is-dashed' : '') + (o.cls ? ' ' + o.cls : ''), 'marker-end': o.head === false ? null : `url(#${o.marker || 'pa-arrow'})`, 'marker-start': o.both ? 'url(#pa-arrow)' : null }, parent);
       if (o.label) {
         let lx, ly;
         if (o.labelAt) [lx, ly] = o.labelAt;
@@ -832,7 +851,7 @@
 
     // A small paper label sitting on a line.
     chip(parent, text, x, y, o = {}) {
-      const size = o.size || 12.5, lines = String(text).split('\n');
+      const size = o.size || TEXT.text, lines = String(text).split('\n');
       const w = this.measure(text, size) + 14, hh = lines.length * size * 1.25 + 8;
       const g = this.g(parent, 'pa-chip', { x, y });
       this.el('rect', { x: -w / 2, y: -hh / 2, width: w, height: hh, rx: Math.min(8, hh / 2), class: 'pa-chip-bg' }, g);
@@ -948,7 +967,7 @@
       this.el('rect', { x: -w / 2, y: -hh / 2, width: w, height: hName, rx: 3, class: 'f-' + (o.tone || 'teal-t') + ' pa-outline' }, art);
       this.el('path', { d: `M${-w / 2} ${-hh / 2 + hName + hA} H${w / 2}`, class: 'pa-outline-line' }, art);
       this.text(g, o.name, { y: -hh / 2 + hName / 2, valign: 'middle', cls: 'pa-node-t pa-strong', size: 14.5 });
-      const list = (items, y0) => items.forEach((t, i) => this.text(g, t, { x: -w / 2 + 10, y: y0 + 6 + lh * (i + .5), anchor: 'start', valign: 'middle', cls: 'pa-mono', size: size - 1 }));
+      const list = (items, y0) => items.forEach((t, i) => this.text(g, t, { x: -w / 2 + 10, y: y0 + 6 + lh * (i + .5), anchor: 'start', valign: 'middle', cls: 'pa-mono', size: size - TEXT.monoStep }));
       list(attrs, -hh / 2 + hName);
       list(methods, -hh / 2 + hName + hA);
       g.box = { x: o.x, y: o.y, w, h: hh, shape: 'process' };
@@ -957,11 +976,445 @@
 
     numberDot(parent, x, y, n) {
       const g = this.g(parent, 'pa-num', { x, y });
-      this.el('circle', { r: 9, class: 'f-terra' }, g);
-      this.text(g, String(n), { y: 0, valign: 'middle', cls: 'pa-num-t', size: 10.5 });
+      this.el('circle', { r: TEXT.numR, class: 'f-terra' }, g);
+      this.text(g, String(n), { y: 0, valign: 'middle', cls: 'pa-num-t', size: TEXT.num });
       return g;
     }
   });
+
+  /* ── EC extensions: Enterprise Computing notation ─────────────
+     Symbols and helpers for the diagrams in the NESA Enterprise
+     Computing Course Specifications. Same conventions as the kit above:
+     shapes are centred on (x, y) unless stated; panels are top left.
+
+       System flowcharts (p.7)  node shapes sf-document, sf-storage,
+                                sf-display, sf-manual, sf-input, sf-tape,
+                                sf-cloud, sf-telecom (symbol only);
+                                s.telecomLink(parent, a, b)
+       Outlines                 s.rim(node, [x, y])   link(..., { straight, both })
+       Graph theory (p.11)      s.graph(parent, { nodes, edges })
+       Storyboards (p.9)        s.screen(parent, ...) · s.storyboard(parent, ...)
+       Schemas (p.16)           s.tableBox(parent, ...) · s.relation(parent, a, b)
+       Network diagrams (p.10)  s.device(parent, { type, label, x, y })
+       Gantt charts (p.12)      s.ganttTable(parent, ...)
+     ─────────────────────────────────────────────────────────── */
+
+  const storageRy = (w, h) => Math.min(16, h * .17);
+  const EC_LABEL_DY = {
+    'sf-storage': (w, h) => storageRy(w, h) * .7,
+    'sf-document': (w, h) => -h * .05,
+    'sf-cloud': (w, h) => h * .07
+  };
+  const EC_SHAPES = {
+    // Paper document: a rectangle with a wavy bottom edge
+    'sf-document'(art, d) {
+      const P = (u, v) => `${r2(d.x0 + u * d.w)} ${r2(d.y0 + v * d.h)}`;
+      this.el('path', { d: `M${P(0, 0)} H${r2(d.x1)} V${r2(d.y0 + .81 * d.h)} C${P(.9, .81)} ${P(.8, .79)} ${P(.66, .84)} C${P(.5, .89)} ${P(.42, 1)} ${P(.27, 1)} C${P(.17, 1)} ${P(.1, .99)} ${P(0, .92)} Z`, class: d.cls }, art);
+    },
+    // Direct access storage: a cylinder (full ellipse on top, curved base)
+    'sf-storage'(art, d) {
+      const ry = r2(storageRy(d.w, d.h)), rx = d.w / 2;
+      this.el('path', { d: `M${d.x0} ${r2(d.y0 + ry)} A${rx} ${ry} 0 0 1 ${d.x1} ${r2(d.y0 + ry)} V${r2(d.y1 - ry)} A${rx} ${ry} 0 0 1 ${d.x0} ${r2(d.y1 - ry)} Z`, class: d.cls }, art);
+      this.el('ellipse', { cx: 0, cy: r2(d.y0 + ry), rx, ry, class: d.cls }, art);
+    },
+    // Online display: pointed on the left, curved on the right
+    'sf-display'(art, d) {
+      const k = d.w * .2, c = d.w * .17;
+      this.el('path', { d: `M${d.x0} 0 L${r2(d.x0 + k)} ${d.y0} H${r2(d.x1 - c)} A${r2(c)} ${r2(d.h / 2)} 0 0 1 ${r2(d.x1 - c)} ${d.y1} H${r2(d.x0 + k)} Z`, class: d.cls }, art);
+    },
+    // Manual operation: an inverted trapezium
+    'sf-manual'(art, d) {
+      this.el('path', { d: `M${d.x0} ${d.y0} H${d.x1} L${r2(d.x1 - d.w * .2)} ${d.y1} H${r2(d.x0 + d.w * .2)} Z`, class: d.cls }, art);
+    },
+    // Online input: square left, right and bottom edges; the top edge slopes up to the right
+    'sf-input'(art, d) {
+      this.el('path', { d: `M${d.x0} ${r2(d.y0 + d.h * .18)} L${d.x1} ${d.y0} V${d.y1} H${d.x0} Z`, class: d.cls }, art);
+    },
+    // Magnetic tape: a circle whose lower right is squared off into a small tail
+    'sf-tape'(art, d) {
+      const r = d.w / 2, ty = r2(r * .65), tx = r2(Math.sqrt(1 - .65 * .65) * r);
+      this.el('path', { d: `M0 ${r} H${r} V${ty} L${tx} ${ty} A${r} ${r} 0 1 0 0 ${r} Z`, class: d.cls }, art);
+    },
+    // Cloud: three rounded humps on a flat base
+    'sf-cloud'(art, d) {
+      const P = (u, v) => `${r2(d.x0 + u * d.w)} ${r2(d.y0 + v * d.h)}`;
+      this.el('path', { d: `M${P(.2, 1)} H${r2(d.x0 + d.w * .78)} C${P(.92, 1)} ${P(1, .88)} ${P(1, .72)} C${P(1, .58)} ${P(.92, .48)} ${P(.8, .46)} C${P(.78, .2)} ${P(.62, 0)} ${P(.46, 0)} C${P(.3, 0)} ${P(.2, .15)} ${P(.19, .32)} C${P(.06, .34)} ${P(0, .5)} ${P(0, .68)} C${P(0, .86)} ${P(.08, 1)} ${P(.2, 1)} Z`, class: d.cls }, art);
+    },
+    // Telecommunications link (the symbol alone): a Z made of three straight strokes
+    'sf-telecom'(art, d) {
+      this.el('path', { d: `M${d.x1} ${d.y0} H${r2(d.x0 + d.w * .3)} L${r2(d.x0 + d.w * .78)} ${d.y1} H${d.x0}`, class: 'pa-outline-line' }, art);
+    }
+  };
+  Object.assign(KIT, {
+    // Where a straight line from the centre of node n towards [x, y] crosses n's outline.
+    rim(n, to) {
+      const { x, y, w, h: hh, shape } = n.box, dx = to[0] - x, dy = to[1] - y;
+      if (!dx && !dy) return [x, y];
+      if (shape === 'circle') { const d = Math.hypot(dx, dy); return [x + dx / d * w / 2, y + dy / d * w / 2]; }
+      if (shape === 'decision') { const k = 1 / (Math.abs(dx) / (w / 2) + Math.abs(dy) / (hh / 2)); return [x + dx * k, y + dy * k]; }
+      const k = Math.min((w / 2) / Math.abs(dx || 1e-9), (hh / 2) / Math.abs(dy || 1e-9));
+      return [x + dx * k, y + dy * k];
+    },
+
+    // Telecommunications link: a line with the zig-zag "lightning" break, ending in an arrow.
+    // a and b are nodes or [x, y] points. `amp` is the height of the zig-zag in px.
+    telecomLink(parent, a, b, o = {}) {
+      const mid = n => (Array.isArray(n) ? n : [n.box.x, n.box.y]);
+      const p0 = Array.isArray(a) ? a : this.rim(a, mid(b)), p1 = Array.isArray(b) ? b : this.rim(b, mid(a));
+      const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1, u = [(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L], n = [-u[1], u[0]];
+      const amp = o.amp || 16, at = (t, k) => [p0[0] + u[0] * L * t + n[0] * k, p0[1] + u[1] * L * t + n[1] * k];
+      const pts = [p0, at(.44, amp * .15), at(.16, -amp), p1];
+      const d = 'M' + pts.map(p => `${r2(p[0])} ${r2(p[1])}`).join(' L');
+      const path = this.el('path', { d, class: 'pa-link is-telecom' + (o.cls ? ' ' + o.cls : ''), 'marker-end': o.head === false ? null : 'url(#pa-arrow)' }, parent);
+      if (o.label) { const q = at(.3, -amp - 16); this.chip(parent, o.label, q[0] + (o.dx || 0), q[1] + (o.dy || 0), { size: o.labelSize }); }
+      return path;
+    },
+
+    /* ── Graph and network theory (NESA p.11) ──────────────────
+       nodes: [{ id, x, y, r, label, tone, size }]  circles: r shows importance or dataset size
+       edges: [{ a, b, label, weight, directed, curve, dashed, tone }]
+       Undirected edges are plain lines; `directed` (or o.directed) adds an arrowhead at b.
+       `weight` prints a number on the edge; `label` prints a word (NESA labels the relationship).
+       Returns { nodes: {id: node}, edges: [path] }. */
+    graph(parent, o) {
+      const g = this.g(parent, 'pa-graph');
+      const lines = this.g(g), labels = this.g(g), dots = this.g(g);
+      const nodes = {};
+      (o.nodes || []).forEach(n => {
+        const r = n.r || 16;
+        nodes[n.id] = this.node(dots, { x: n.x, y: n.y, w: r * 2, h: r * 2, shape: 'circle', text: n.label, tone: n.tone, size: n.size || (r >= 34 ? 15 : 13), cls: n.cls });
+      });
+      const edges = [];
+      (o.edges || []).forEach(e => {
+        const A = nodes[e.a], B = nodes[e.b];
+        const ca = [A.box.x, A.box.y], cb = [B.box.x, B.box.y];
+        let d, mid;
+        if (e.curve) {
+          const mx = (ca[0] + cb[0]) / 2, my = (ca[1] + cb[1]) / 2, len = Math.hypot(cb[0] - ca[0], cb[1] - ca[1]) || 1;
+          const c = [mx - (cb[1] - ca[1]) / len * e.curve, my + (cb[0] - ca[0]) / len * e.curve];
+          const p0 = this.rim(A, c), p1 = this.rim(B, c);
+          d = `M${r2(p0[0])} ${r2(p0[1])} Q${r2(c[0])} ${r2(c[1])} ${r2(p1[0])} ${r2(p1[1])}`;
+          mid = [(p0[0] + 2 * c[0] + p1[0]) / 4, (p0[1] + 2 * c[1] + p1[1]) / 4];
+        } else {
+          const p0 = this.rim(A, cb), p1 = this.rim(B, ca);
+          d = `M${r2(p0[0])} ${r2(p0[1])} L${r2(p1[0])} ${r2(p1[1])}`;
+          mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+        }
+        const directed = e.directed != null ? e.directed : !!o.directed;
+        edges.push(this.el('path', { d, class: 'pa-link pa-edge' + (e.dashed ? ' is-dashed' : '') + (e.cls ? ' ' + e.cls : ''), 'marker-end': directed ? 'url(#pa-arrow)' : null }, lines));
+        const txt = e.weight != null ? String(e.weight) : e.label;
+        if (txt != null && txt !== '') {
+          const size = e.weight != null ? 13.5 : 13, w = this.measure(txt, size) + 8;
+          const lg = this.g(labels, null, { x: mid[0] + (e.dx || 0), y: mid[1] + (e.dy || 0) });
+          this.el('rect', { x: -w / 2, y: -size * .75, width: w, height: size * 1.5, class: 'pa-edge-bg' }, lg);
+          this.text(lg, txt, { y: 0, valign: 'middle', cls: e.weight != null ? 'pa-t pa-strong' : 'pa-t', size });
+        }
+      });
+      g.nodes = nodes; g.edges = edges;
+      return g;
+    },
+
+    /* ── Storyboards (NESA p.9) ────────────────────────────────
+       A screen is drawn top left at (x, y). nav: [{ label, active, dot: 'left'|'right', bold }]
+       body: [{ heading }, { lines: n }, { boxes: [{ lines: n } | { image: 'text' }] }, { table: [rows, cols] }]
+       `n` and `caption` add a numbered caption above the frame's top left corner (allow 26px above y).
+       s.screen returns a node-like group: .box (for port/rim) and .btn[label] = the button's dot. */
+    screen(parent, o) {
+      const x = o.x || 0, y = o.y || 0, w = o.w || 260, h = o.h || 210;
+      const nav = o.nav || [], navW = o.navW || 78, bh = 26, gap = 8, top = 42;
+      const g = this.g(parent, 'pa-screen', { x, y });
+      const art = this.g(g);
+      art.setAttribute('filter', 'url(#pa-cut)');
+      this.el('rect', { width: w, height: h, class: 'f-paper pa-outline' }, art);
+      this.text(g, o.title, { x: w / 2, y: 20, cls: 'pa-node-t pa-strong', size: 14 });
+      if (o.help !== false) {
+        const hx = w - 62;
+        this.el('rect', { x: hx, y: 9, width: 54, height: 22, rx: 11, class: 'f-paper pa-outline-thin' }, g);
+        this.text(g, 'Help', { x: hx + 20, y: 20, valign: 'middle', cls: 'pa-t', size: 13 });
+        this.el('circle', { cx: hx + 42, cy: 20, r: 7, class: 'pa-outline-thin f-paper' }, g);
+        this.el('path', { d: `M${hx + 39.8} 18.2 a2.3 2.3 0 1 1 3.6 1.9 c-.9 .6 -1.4 1 -1.4 2 M${hx + 42} 24.6 v.1`, class: 'pa-glyph' }, g);
+      }
+      g.btn = {};
+      nav.forEach((b, i) => {
+        const last = b.bold || b.label === 'Exit';
+        const by = last ? h - 12 - bh : top + i * (bh + gap);
+        this.el('rect', { x: 10, y: by, width: navW, height: bh, rx: 9, class: (b.active ? 'f-sky' : 'f-paper') + ' pa-outline-thin' }, g);
+        this.text(g, b.label, { x: 10 + navW / 2, y: by + bh / 2, valign: 'middle', cls: 'pa-t' + (last ? ' pa-strong' : '') + (b.active ? ' pa-ink-fixed' : ''), size: 13 });
+        if (b.dot) {
+          const dx = b.dot === 'left' ? 10 : 10 + navW;
+          this.el('circle', { cx: dx, cy: by + bh / 2, r: 3.6, class: 'f-ink' }, g);
+          g.btn[b.label] = [x + dx, y + by + bh / 2];
+        }
+      });
+      const cx = navW + 22, cw = w - cx - 10, ch = h - top - 10;
+      this.el('rect', { x: cx, y: top, width: cw, height: ch, rx: 9, class: 'f-paper pa-outline-thin' }, g);
+      let by = top + 10;
+      const dots = (n, x0, x1, y0) => { for (let i = 0; i < n; i++) this.el('path', { d: `M${x0} ${y0 + i * 12} H${x1}`, class: 'pa-dots' }, g); return n * 12; };
+      (o.body || []).forEach(b => {
+        if (b.heading) { this.text(g, b.heading, { x: cx + 10, y: by + 8, anchor: 'start', valign: 'middle', cls: 'pa-t', size: 13.5 }); by += 24; }
+        if (b.lines) by += dots(b.lines, cx + 10, cx + cw - 10, by + 6) + 6;
+        if (b.boxes) {
+          const n = b.boxes.length, bw = (cw - 20 - (n - 1) * 8) / n, bhh = b.h || 62;
+          b.boxes.forEach((bx, i) => {
+            const px = cx + 10 + i * (bw + 8);
+            this.el('rect', { x: px, y: by, width: bw, height: bhh, rx: 7, class: 'f-paper pa-outline-thin' }, g);
+            if (bx.image) this.text(g, bx.image, { x: px + bw / 2, y: by + bhh / 2, valign: 'middle', cls: 'pa-t pa-soft', size: 13, lh: 1.2 });
+            else dots(bx.lines || 3, px + 8, px + bw - 8, by + 12);
+          });
+          by += bhh + 8;
+        }
+        if (b.table) {
+          const [rows, cols] = b.table, tw = cw - 20, rh = b.rowH || 40, cw2 = tw / cols;
+          this.el('rect', { x: cx + 10, y: by, width: tw, height: rows * rh, class: 'f-paper pa-outline-thin' }, g);
+          for (let r = 1; r < rows; r++) this.el('path', { d: `M${cx + 10} ${by + r * rh} H${cx + 10 + tw}`, class: 'pa-outline-thin' }, g);
+          for (let c = 1; c < cols; c++) this.el('path', { d: `M${cx + 10 + c * cw2} ${by} V${by + rows * rh}`, class: 'pa-outline-thin' }, g);
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) dots(2, cx + 16 + c * cw2, cx + 4 + (c + 1) * cw2, by + r * rh + 14);
+          by += rows * rh + 6;
+        }
+      });
+      if (o.n != null) {
+        const nd = this.g(g, 'pa-num', { x: 0, y: -13 });
+        this.el('circle', { r: 11, class: 'f-terra' }, nd);
+        this.text(nd, String(o.n), { y: 0, valign: 'middle', cls: 'pa-num-t', size: 13 });
+      }
+      if (o.caption) this.text(g, o.caption, { x: o.n != null ? 16 : 0, y: -13, anchor: 'start', valign: 'middle', cls: 'pa-t pa-strong', size: 13 });
+      g.box = { x: x + w / 2, y: y + h / 2, w, h, shape: 'process' };
+      return g;
+    },
+
+    // A set of screens with navigation arrows.
+    // screens: [{ id, x, y, w, h, title, nav, body, n, caption }]
+    // links: [{ from: 'home.Prices', to: 'prices' | 'prices.Home' | [x, y], bend, both, label }]
+    storyboard(parent, o) {
+      const g = this.g(parent, 'pa-storyboard');
+      const screens = {};
+      o.screens.forEach(sc => { screens[sc.id] = this.screen(g, sc); });
+      const arrows = this.g(g, 'pa-story-links');
+      (o.links || []).forEach(l => {
+        const [sid, btn] = l.from.split('.');
+        const p0 = screens[sid].btn[btn];
+        if (!p0) return;
+        let p1;
+        if (Array.isArray(l.to)) p1 = l.to;
+        else {
+          const [tid, tb] = l.to.split('.');
+          p1 = tb && screens[tid].btn[tb] ? screens[tid].btn[tb] : this.rim(screens[tid], p0);
+        }
+        this.link(arrows, p0, p1, { curve: l.bend == null ? 34 : l.bend, both: l.both, label: l.label, labelAt: l.labelAt, cls: 'pa-nav' });
+      });
+      g.screens = screens;
+      return g;
+    },
+
+    /* ── Schemas (NESA p.16) ───────────────────────────────────
+       A table is a rectangle with a bold name in a header box, then one field per line.
+       fields: ['Name', { name: 'ID', key: 'P' }, { name: 'Publisher_ID', key: 'F' }]  (P = primary, F = foreign, 'PF' = both)
+       o.keys: 'nesa' (default) writes (P) and (F) after the name; 'pk' writes PK and FK badges instead.
+       Drawn top left at (x, y). t.rows[name] gives the row's y and its left and right edge points. */
+    tableBox(parent, o) {
+      const size = o.size || 15, rh = o.rowH || 26, hh0 = o.headH || 32, w = o.w || 200, x = o.x || 0, y = o.y || 0;
+      const fields = o.fields.map(f => (typeof f === 'string' ? { name: f } : f));
+      const h = hh0 + fields.length * rh + 8;
+      const g = this.g(parent, 'pa-table', { x, y });
+      const art = this.g(g);
+      art.setAttribute('filter', 'url(#pa-cut)');
+      this.el('rect', { width: w, height: h, class: 'f-paper pa-outline' }, art);
+      this.el('rect', { width: w, height: hh0, class: 'f-' + (o.tone || 'sheet') + ' pa-outline' }, art);
+      this.text(g, o.name, { x: 10, y: hh0 / 2, anchor: 'start', valign: 'middle', cls: 'pa-node-t pa-strong', size: size + .5 });
+      g.rows = {};
+      fields.forEach((f, i) => {
+        const cy = hh0 + 4 + rh * (i + .5);
+        const nesa = (o.keys || 'nesa') === 'nesa';
+        const mark = f.key ? (f.key === 'PF' ? 'P, F' : f.key) : '';
+        this.text(g, f.name + (nesa && mark ? ` (${mark})` : ''), { x: 10, y: cy, anchor: 'start', valign: 'middle', cls: 'pa-node-t' + (f.key && f.key.includes('P') && !nesa ? ' pa-strong' : ''), size });
+        if (mark && !nesa) {
+          const badge = mark.replace('P', 'PK').replace('F', 'FK');
+          const bw = this.measure(badge, 13, true) + 12;
+          this.el('rect', { x: w - bw - 8, y: cy - 10, width: bw, height: 20, rx: 4, class: f.key.includes('P') ? 'f-mustard-t pa-outline-thin' : 'f-sky-t pa-outline-thin' }, g);
+          this.text(g, badge, { x: w - bw / 2 - 8, y: cy + .5, valign: 'middle', cls: 'pa-mono pa-strong', size: 13 });
+        }
+        g.rows[f.name] = { y: y + cy, left: [x, y + cy], right: [x + w, y + cy] };
+      });
+      g.box = { x: x + w / 2, y: y + h / 2, w, h, shape: 'process' };
+      return g;
+    },
+
+    // A relationship between two fields. a and b: { t: table, f: 'field', side: 'left' | 'right' }.
+    // `one` says which end is the "one" side ('a' or 'b'); the other end is "many":
+    // `many` is '∞' (NESA) or 'crow' (crow's foot).
+    relation(parent, a, b, o = {}) {
+      const ra = a.t.rows[a.f], rb = b.t.rows[b.f];
+      const p0 = a.side === 'left' ? ra.left : ra.right, p1 = b.side === 'left' ? rb.left : rb.right;
+      const mid = o.mid != null ? o.mid : (p0[0] + p1[0]) / 2;
+      const pts = [p0, [mid, p0[1]], [mid, p1[1]], p1];
+      const g = this.g(parent, 'pa-relation');
+      this.el('path', { d: 'M' + pts.map(p => `${r2(p[0])} ${r2(p[1])}`).join(' L'), class: 'pa-link', 'marker-end': null }, g);
+      const oneEnd = (o.one || 'a') === 'a' ? [p0, a.side] : [p1, b.side], manyEnd = (o.one || 'a') === 'a' ? [p1, b.side] : [p0, a.side];
+      const dir = side => (side === 'left' ? -1 : 1);
+      this.text(g, '1', { x: oneEnd[0][0] + dir(oneEnd[1]) * 10, y: oneEnd[0][1] - 11, cls: 'pa-node-t', size: 14 });
+      const [mp, ms] = manyEnd;
+      if ((o.many || '∞') === 'crow') {
+        const d = dir(ms), fx = mp[0] + d * 15;
+        this.el('path', { d: `M${fx} ${mp[1]} L${mp[0]} ${mp[1] - 7} M${fx} ${mp[1]} L${mp[0]} ${mp[1]} M${fx} ${mp[1]} L${mp[0]} ${mp[1] + 7}`, class: 'pa-outline-line' }, g);
+      } else {
+        this.text(g, '∞', { x: mp[0] + dir(ms) * 12, y: mp[1] - 10, cls: 'pa-node-t', size: 17 });
+      }
+      return g;
+    },
+
+    /* ── Network diagram devices (NESA p.10) ───────────────────
+       Line-art icons with a label underneath, centred on (x, y).
+       type: internet, router, hub, switch, server, computer, laptop, tablet, phone, wireless, printer.
+       Join them with s.link(..., { via: [...], head: false, cls: 'is-net' }). */
+    device(parent, o) {
+      const g = this.g(parent, 'pa-device', { x: o.x || 0, y: o.y || 0 });
+      const ln = (d, cls) => this.el('path', { d, class: cls || 'pa-dev is-line' }, g);
+      const fill = (el) => { el.setAttribute('class', 'pa-dev f-paper'); return el; };
+      const dotsRow = (n, x0, dx, y) => { for (let i = 0; i < n; i++) this.el('circle', { cx: x0 + i * dx, cy: y, r: 1.7, class: 'f-ink' }, g); };
+      switch (o.type) {
+        case 'internet':
+          ln('M-22 -4 Q0 -24 22 -4'); ln('M-15 3 Q0 -10 15 3'); ln('M-8 10 Q0 3 8 10');
+          this.el('circle', { cx: 0, cy: 15, r: 2.2, class: 'f-ink' }, g);
+          break;
+        case 'router':
+          ln('M-14 -3 L-19 -17 M14 -3 L19 -17');
+          fill(this.el('rect', { x: -26, y: -3, width: 52, height: 20, rx: 4 }, g)); dotsRow(3, -9, 9, 7);
+          break;
+        case 'hub': case 'switch': {
+          fill(this.el('rect', { x: -27, y: -8, width: 54, height: 18, rx: 4 }, g));
+          if (o.type === 'hub') dotsRow(4, -10.5, 7, 1); else dotsRow(6, -14, 5.6, 1);
+          break;
+        }
+        case 'server':
+          [-16, -3, 10].forEach(y => { fill(this.el('rect', { x: -19, y, width: 38, height: 11, rx: 2.5 }, g)); this.el('circle', { cx: -12, cy: y + 5.5, r: 1.7, class: 'f-ink' }, g); });
+          break;
+        case 'computer':
+          fill(this.el('rect', { x: -19, y: -20, width: 38, height: 26, rx: 2.5 }, g));
+          this.el('rect', { x: -15, y: -16, width: 30, height: 18, rx: 1.5, class: 'pa-dev f-sky-t' }, g);
+          ln('M-4 6 V11 M4 6 V11'); ln('M-13 11 H13 L17 17 H-17 Z');
+          break;
+        case 'laptop':
+          fill(this.el('rect', { x: -17, y: -19, width: 34, height: 23, rx: 2.5 }, g));
+          this.el('rect', { x: -13, y: -15, width: 26, height: 15, rx: 1.5, class: 'pa-dev f-sky-t' }, g);
+          fill(this.el('path', { d: 'M-24 4 H24 L21 11 H-21 Z' }, g));
+          break;
+        case 'tablet':
+          fill(this.el('rect', { x: -15, y: -21, width: 30, height: 42, rx: 4 }, g));
+          this.el('rect', { x: -11.5, y: -16, width: 23, height: 30, rx: 1, class: 'pa-dev f-sky-t' }, g);
+          this.el('circle', { cx: 0, cy: 17.5, r: 1.8, class: 'pa-dev f-paper' }, g);
+          break;
+        case 'phone':
+          fill(this.el('rect', { x: -10, y: -21, width: 20, height: 42, rx: 4 }, g));
+          this.el('rect', { x: -7, y: -15, width: 14, height: 28, rx: 1, class: 'pa-dev f-sky-t' }, g);
+          ln('M-3 -18 H3'); this.el('circle', { cx: 0, cy: 17.5, r: 1.5, class: 'pa-dev f-paper' }, g);
+          break;
+        case 'wireless':      // the Bluetooth rune
+          this.el('path', { d: 'M-8 -10 L9 5 L0 13 V-13 L9 -5 L-8 10', class: 'pa-dev is-line is-bold' }, g);
+          break;
+        case 'printer':
+          fill(this.el('rect', { x: -18, y: -6, width: 36, height: 17, rx: 3 }, g));
+          fill(this.el('rect', { x: -11, y: -18, width: 22, height: 12 }, g));
+          fill(this.el('rect', { x: -11, y: 6, width: 22, height: 10 }, g));
+          break;
+        default: fill(this.el('rect', { x: -20, y: -16, width: 40, height: 32, rx: 4 }, g));
+      }
+      if (o.label) g.label = this.text(g, o.label, { y: 36, cls: 'pa-t', size: 13, lh: 1.15 });
+      g.box = { x: o.x || 0, y: o.y || 0, w: o.w || 60, h: o.h || 46, shape: 'process' };
+      return g;
+    },
+
+    /* ── Gantt charts as NESA draws them (p.12) ────────────────
+       A table on the left (ID, task name, planned start) and a dated timeline on the right.
+       cols: [{ key: 'id' | 'label' | 'date', label, w, align }]   left columns
+       days, dayW: number and width of the timeline's day columns
+       head: header rows over the timeline: [[{ label, span }], [{ label }, ...]]
+       shade: day columns to shade (weekends)
+       rows: [{ id, label, date, start, dur, tone, pct, text, who, summary, indent, milestone, mdate, after }]
+             `pct` shades that share of the bar in the solid tone (work done) and the rest in its tint;
+             `text` is written after the bar in the bar's colour, `who` after it in ink.
+             `after` is the id of a row this one depends on: an elbow arrow joins its end to this start.
+       Returns the group: g.X(day) is the x of a day column's left edge, g.bottom the last y. */
+    ganttTable(parent, o) {
+      const x = o.x || 0, y = o.y || 0, rh = o.rowH || 32, hr = o.headRowH || 26, dw = o.dayW || 24;
+      const cols = o.cols, leftW = cols.reduce((a, c) => a + c.w, 0), tx = x + leftW;
+      const headH = hr * o.head.length, tw = o.days * dw, top = y + headH;
+      const rows = o.rows, bodyH = rows.length * rh, g = this.g(parent, 'pa-gtable');
+      const X = d => tx + d * dw;
+      // header
+      this.el('rect', { x, y: top, width: leftW + tw, height: bodyH, class: 'pa-gbody' }, g);
+      this.el('rect', { x, y, width: leftW + tw, height: headH, class: 'pa-ghead' }, g);
+      let cx = x;
+      cols.forEach(c => {
+        this.text(g, c.label, { x: cx + c.w / 2, y: y + headH / 2, valign: 'middle', cls: 'pa-ghead-t pa-strong', size: 13.5, lh: 1.15 });
+        cx += c.w;
+      });
+      o.head.forEach((row, ri) => {
+        let d = 0;
+        row.forEach(c => {
+          const span = c.span || 1, x0 = X(d), w = span * dw;
+          this.el('rect', { x: x0, y: y + ri * hr, width: w, height: hr, class: 'pa-ghead-cell' }, g);
+          this.text(g, c.label, { x: x0 + w / 2, y: y + ri * hr + hr / 2, valign: 'middle', cls: 'pa-ghead-t' + (ri === 0 ? ' pa-strong' : ''), size: 13 });
+          d += span;
+        });
+      });
+      // body
+      (o.shade || []).forEach(d => this.el('rect', { x: X(d), y: top, width: dw, height: bodyH, class: 'pa-gshade' }, g));
+      rows.forEach((r, i) => this.el('path', { d: `M${x} ${top + (i + 1) * rh} H${tx + tw}`, class: 'pa-grow' }, g));
+      this.el('path', { d: `M${x} ${top} V${top + bodyH} H${tx + tw} V${top} M${tx} ${top} V${top + bodyH}`, class: 'pa-grow is-frame' }, g);
+      cols.slice(0, -1).forEach((c, i) => { const px = x + cols.slice(0, i + 1).reduce((a, k) => a + k.w, 0); this.el('path', { d: `M${px} ${top} V${top + bodyH}`, class: 'pa-grow' }, g); });
+      const byId = {}, bars = this.g(g), deps = this.g(g);
+      rows.forEach((r, i) => {
+        const cy = top + i * rh + rh / 2, tone = r.tone || 'teal';
+        r.cy = cy; byId[r.id] = r;
+        let px = x;
+        cols.forEach(c => {
+          if (c.key === 'id') this.text(g, String(r.id), { x: px + c.w / 2, y: cy, valign: 'middle', cls: 'pa-t', size: 14 });
+          else if (c.key === 'date') this.text(g, r.date || '', { x: px + c.w / 2, y: cy, valign: 'middle', cls: 'pa-t pa-strong', size: 13 });
+          else {
+            const ind = (r.indent || 0) * 16 + 8;
+            if (r.summary) {
+              this.el('rect', { x: px + ind, y: cy - 6, width: 12, height: 12, class: 'pa-gbox' }, g);
+              this.el('path', { d: `M${px + ind + 3} ${cy} H${px + ind + 9}`, class: 'pa-gbox-line' }, g);
+            }
+            this.text(g, r.label, { x: px + ind + (r.summary ? 19 : 0), y: cy, anchor: 'start', valign: 'middle', cls: 'pa-t' + (r.summary ? ' pa-strong' : ''), size: c.size || 14 });
+          }
+          px += c.w;
+        });
+        if (r.milestone) {
+          const mx = X(r.start) + dw / 2;
+          const m = this.g(bars, null, { x: mx, y: cy });
+          this.el('path', { d: 'M0 -9 L9 0 L0 9 L-9 0 Z', class: 'pa-gmile pa-tone-' + tone }, m);
+          if (r.mdate) this.text(g, r.mdate, { x: mx + 16, y: cy, anchor: 'start', valign: 'middle', cls: 'pa-t pa-strong', size: 13 });
+          r.ex = mx + 9; r.sx = mx - 9;
+          return;
+        }
+        const x0 = X(r.start), x1 = X(r.start + r.dur), bh = rh * (r.summary ? .34 : .46), by = cy - bh / 2;
+        const b = this.g(bars);
+        b.setAttribute('filter', 'url(#pa-cut)');
+        if (r.pct != null) {
+          this.el('rect', { x: x0, y: by, width: x1 - x0, height: bh, rx: 2, class: 'f-' + tone + '-r' }, b);
+          if (r.pct > 0) this.el('rect', { x: x0, y: by, width: (x1 - x0) * r.pct / 100, height: bh, rx: 2, class: 'f-' + tone }, b);
+        } else this.el('rect', { x: x0, y: by, width: x1 - x0, height: bh, rx: 2, class: 'f-' + tone }, b);
+        r.sx = x0; r.ex = x1;
+        if (r.text) {
+          const t = this.text(g, r.text, { x: x1 + 8, y: cy, anchor: 'start', valign: 'middle', cls: 'pa-t pa-strong pa-tx-' + tone, size: 13 });
+          if (r.who) { const ts = svg('tspan', { dx: 6, class: 'pa-tx-ink' }, t); ts.textContent = r.who; }
+        }
+      });
+      rows.forEach(r => {
+        if (!r.after) return;
+        const p = byId[r.after], ex = p.ex, sx = r.sx, py = p.cy, sy = r.cy, hb = rh * .23;
+        const down = sy > py;
+        let d;
+        if (sx >= ex + 10) d = `M${ex} ${py + (down ? hb : -hb)} V${sy} H${sx - 1}`;
+        else { const my = py + (down ? rh * .5 : -rh * .5); d = `M${ex} ${py} H${ex + 7} V${my} H${sx - 8} V${sy} H${sx - 1}`; }
+        this.el('path', { d, class: 'pa-dep is-solid', 'marker-end': 'url(#pa-arrow)' }, deps);
+      });
+      g.X = X; g.bottom = top + bodyH; g.width = leftW + tw;
+      return g;
+    }
+  });
+
   Object.assign(Scene.prototype, KIT);
 
   /* ── Player: one per .anim element ── */

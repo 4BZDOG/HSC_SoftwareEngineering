@@ -1,8 +1,15 @@
 /* ============================================================
    "Check your understanding" quizzes.
    Fills every <div class="quiz" data-quiz="key"></div> from
-   window.HSC_QUIZZES (js/quizzes/<page>.js). Real radio groups in
-   fieldsets; feedback and explanations appear after checking.
+   window.HSC_QUIZZES. Each topic page loads its own bank,
+   js/quizzes/<slug>.js, which adds its questions to that object:
+
+     window.HSC_QUIZZES = Object.assign(window.HSC_QUIZZES || {}, {
+       'ds-1': [ { q: '…', options: ['…', '…'], answer: 0, why: '…' } ],
+     });
+
+   Real radio groups in fieldsets; feedback and explanations appear
+   after checking.
    ============================================================ */
 (() => {
   let uid = 0;

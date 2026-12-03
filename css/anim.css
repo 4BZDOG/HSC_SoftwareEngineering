@@ -1,7 +1,12 @@
 /* ============================================================
-   Animated diagrams (js/anim.js): the player and the paper kit.
-   Every colour comes from the paper-cut palette in paper.css, so
-   scenes re-theme for dark mode without any per-scene rules.
+   Animated diagrams (js/anim.js): the player and the diagram kit.
+   Every colour comes from the --pc-* tokens in the site's theme
+   stylesheet, with the paper-cut colours as fallbacks, so scenes
+   re-theme for dark mode without any per-scene rules.
+   Shared by the three sister sites: everything outside the
+   site-config block (end of file) is identical on all three
+   (scripts/shared-files.json). The block holds each skin's label
+   styles and smallest text sizes.
    ============================================================ */
 
 .anim, .anim-svg {
@@ -10,25 +15,26 @@
   --pa-muted:    var(--pc-muted, #6c6558);
   --pa-rule:     var(--pc-rule, #d8ccb4);
   --pa-rule-2:   var(--pc-rule-strong, #b9ab8f);
-  --pa-paper:    #fffdf8;
+  --pa-paper:    var(--pc-paper, #fffdf8);
   --pa-cream:    var(--pc-cream, #fbf7ee);
   --pa-sheet:    var(--pc-sheet, #f4ecdb);
   --pa-kraft:    var(--pc-kraft, #e9dcc3);
-  --pa-stage:    #fffdf8;
+  --pa-stage:    var(--pc-stage, #fffdf8);
   --pa-teal:     var(--pc-teal, #2a6f73);
   --pa-terra:    var(--pc-terracotta, #c4553b);
   --pa-sage:     var(--pc-sage, #3f7d5c);
   --pa-mustard:  var(--pc-mustard, #e0a93b);
   --pa-plum:     var(--pc-plum, #5b4bdb);
   --pa-blush:    var(--pc-blush, #f2c6b4);
-  --pa-sky:      #8cc7e6;
+  --pa-sky:      var(--pc-sky, #8cc7e6);
   --pa-cookie:   #d9a45b;
   --pa-choc:     #6b4226;
-  --pa-fixed-ink:#1c1a17;       /* eyes, mouths: dark in both themes */
-  --pa-fixed-paper:#fbf7ee;
-  --pa-on:       #fbf7ee;       /* text on teal, terracotta, sage, plum */
-  --pa-shadow:   rgba(70,45,15,.30);
-  --pa-accent:   var(--pc-plum, #5b4bdb);
+  --pa-fixed-ink:var(--pc-fixed-ink, #1c1a17);       /* eyes, mouths: dark in both themes */
+  --pa-fixed-paper:var(--pc-fixed-paper, #fbf7ee);
+  --pa-on:       var(--pc-on, #fbf7ee);       /* text on teal, terracotta, sage, plum */
+  --pa-shadow:   var(--pc-shadow-flood, rgba(70,45,15,.30));
+  --pa-accent:   var(--pc-accent, var(--pc-plum, #5b4bdb));
+  --pa-step:     var(--pc-step, var(--pa-terra));   /* step counter and active dot */
 }
 .anim {
   position: relative;
@@ -41,20 +47,20 @@
 }
 :root[data-theme="dark"] .anim,
 :root[data-theme="dark"] .anim-svg {
-  --pa-paper:    #2b2721;
-  --pa-stage:    #1f1c18;
-  --pa-on:       #1b1916;
-  --pa-blush:    #d99c86;
-  --pa-sky:      #7fb6d4;
+  --pa-paper:    var(--pc-paper, #2b2721);
+  --pa-stage:    var(--pc-stage, #1f1c18);
+  --pa-on:       var(--pc-on, #1b1916);
+  --pa-blush:    var(--pc-blush, #d99c86);
+  --pa-sky:      var(--pc-sky, #7fb6d4);
   --pa-cookie:   #d6a15a;
-  --pa-shadow:   rgba(0,0,0,.55);
+  --pa-shadow:   var(--pc-shadow-flood, rgba(0,0,0,.55));
 }
 .anim:focus-visible { outline: 2px solid var(--pa-accent); outline-offset: 3px; }
 
 /* Shadow colour for every paper cut-out (defs live in #pa-defs) */
-#pa-defs .pa-shadow { flood-color: rgb(70,45,15); flood-opacity: .28; }
-#pa-defs .pa-shadow-lift { flood-opacity: .24; }
-:root[data-theme="dark"] #pa-defs .pa-shadow { flood-color: #000; flood-opacity: .6; }
+#pa-defs .pa-shadow { flood-color: var(--pc-shadow-flood, rgb(70,45,15)); flood-opacity: var(--pc-shadow-op, .28); }
+#pa-defs .pa-shadow-lift { flood-opacity: var(--pc-shadow-lift-op, .24); }
+:root[data-theme="dark"] #pa-defs .pa-shadow { flood-color: var(--pc-shadow-flood, #000); flood-opacity: var(--pc-shadow-op, .6); }
 #pa-defs .pa-hatch-bg { fill: var(--pc-sheet, #f4ecdb); }
 #pa-defs .pa-hatch-ink { fill: var(--pc-rule-strong, #b9ab8f); }
 #pa-defs .pa-outage-bg { fill: var(--pc-blush, #f2c6b4); }
@@ -119,7 +125,7 @@
   padding: .12rem .5rem;
   font: 700 .72rem var(--font-mono);
   color: var(--pa-on);
-  background: var(--pa-terra);
+  background: var(--pa-step);
   border-radius: 999px;
   box-shadow: 1px 1px 0 var(--pa-mustard);
   white-space: nowrap;
@@ -149,7 +155,7 @@
   background: var(--pa-paper);
   border: 1px solid var(--pa-rule-2);
   border-radius: 8px;
-  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 1px 2px rgba(70,45,15,.12);
+  box-shadow: 0 1px 0 var(--pc-btn-hi, rgba(255,255,255,.5)) inset, 0 1px 2px var(--pc-btn-shadow, rgba(70,45,15,.12));
   cursor: pointer;
   transition: background 140ms ease, transform 140ms ease;
 }
@@ -159,7 +165,7 @@
 .anim-btn:focus-visible { outline: 2px solid var(--pa-accent); outline-offset: 2px; }
 .anim-play { min-width: 6.6em; color: #fff; background: var(--pa-accent); border-color: var(--pa-accent); }
 .anim-play:hover:not(:disabled) { background: color-mix(in srgb, var(--pa-accent) 85%, #000); }
-:root[data-theme="dark"] .anim-play { color: #1b1916; }
+:root[data-theme="dark"] .anim-play { color: var(--pc-on, #1b1916); }
 .anim-reset { margin-left: auto; min-width: 36px; font-size: 1rem; padding: .3rem .6rem; }
 
 .anim-dots { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 0 .25rem; padding: 0; list-style: none; }
@@ -181,7 +187,7 @@
   transition: transform 220ms var(--pc-spring, ease), background 160ms ease;
 }
 .anim-dot.is-past::before { background: var(--pa-teal); box-shadow: none; }
-.anim-dot.is-on::before { background: var(--pa-terra); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pa-terra) 25%, transparent); transform: scale(1.3); }
+.anim-dot.is-on::before { background: var(--pa-step); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pa-step) 25%, transparent); transform: scale(1.3); }
 .anim-dot:hover::before { transform: scale(1.35); }
 .anim-dot:focus-visible { outline: 2px solid var(--pa-accent); outline-offset: -3px; border-radius: 6px; }
 
@@ -225,7 +231,7 @@
 .pa-t-xs   { font: 500 10.5px var(--font-body); fill: var(--pa-ink); }
 .pa-t-lg   { font: 600 15px var(--font-body); fill: var(--pa-ink); }
 .pa-title  { font: 600 16px var(--font-display); fill: var(--pa-ink); }
-.pa-name   { font: italic 600 13.5px var(--font-display); fill: var(--pa-soft); }
+.pa-name   { font: 600 13.5px var(--font-display); fill: var(--pa-soft); }
 .pa-mono   { font: 500 11.5px var(--font-mono); fill: var(--pa-ink); }
 .pa-sign   { font: 700 13px var(--font-display); fill: var(--pa-on); letter-spacing: .02em; }
 .pa-muted  { fill: var(--pa-muted); }
@@ -252,11 +258,11 @@
 .f-paper-fixed { fill: var(--pa-fixed-paper); }
 .f-cookie  { fill: var(--pa-cookie); }
 .f-choc    { fill: var(--pa-choc); }
-.f-shade   { fill: #1c1a17; opacity: .13; }
+.f-shade   { fill: var(--pa-fixed-ink); opacity: .13; }
 .f-hatch   { fill: url(#pa-hatch); }
 .f-outage  { fill: url(#pa-outage); }
 
-.pa-floor  { fill: #1c1a17; opacity: .10; }
+.pa-floor  { fill: var(--pa-fixed-ink); opacity: .10; }
 :root[data-theme="dark"] .pa-floor { fill: #000; opacity: .35; }
 .pa-shine  { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .45; }
 .pa-blush  { fill: var(--pa-blush); opacity: .75; }
@@ -290,7 +296,7 @@
 .pa-whisker { fill: none; stroke: var(--pa-fixed-ink); stroke-width: 1; stroke-linecap: round; opacity: .7; }
 
 .pa-cert-border { fill: none; stroke: var(--pa-mustard); stroke-width: 1.2; }
-.pa-cert-title { font: italic 600 12px var(--font-display); fill: var(--pa-ink); }
+.pa-cert-title { font: 600 12px var(--font-display); fill: var(--pa-ink); }
 .pa-tap { fill: none; stroke: var(--pa-mustard); stroke-width: 2; stroke-dasharray: 3 4; }
 .anim-svg text.is-bad { fill: var(--pa-terra); }
 
@@ -299,7 +305,7 @@
 .pa-fit    { stroke: var(--pa-terra); stroke-width: 5; stroke-linecap: round; }
 .pa-resid  { stroke: var(--pa-soft); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .pa-loss   { fill: none; stroke: var(--pa-plum); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-.pa-eq     { font: italic 600 17px var(--font-display); fill: var(--pa-ink); }
+.pa-eq     { font: 600 17px var(--font-display); fill: var(--pa-ink); }
 
 .pa-knn-ring { fill: var(--pa-plum); fill-opacity: .07; stroke: var(--pa-plum); stroke-width: 2; stroke-dasharray: 6 5; }
 
@@ -390,13 +396,13 @@
 .anim-svg .pa-link.is-good { fill: none; stroke: var(--pa-sage); }
 .anim-svg .pa-link.is-bad  { fill: none; stroke: var(--pa-terra); }
 .pa-chip-bg      { fill: var(--pa-stage, #fffdf8); stroke: var(--pa-rule-2); stroke-width: 1; }
-.pa-chip-t       { font: italic 600 12.5px var(--font-display); fill: var(--pa-soft); }
+.pa-chip-t       { font: 500 12.5px var(--font-body); fill: var(--pa-soft); }
 .pa-lifeline     { fill: none; stroke: var(--pa-rule-2); stroke-width: 1.5; stroke-dasharray: 3 5; }
 .pa-section-line { fill: none; stroke: var(--pa-rule-2); stroke-width: 1.2; stroke-dasharray: 8 6; }
 .pa-seq-t        { font: 500 12.5px var(--font-body); fill: var(--pa-ink); }
 .pa-num-t        { font: 700 10.5px var(--font-body); fill: var(--pa-on); }
 .pa-group        { fill: var(--pa-sheet); stroke: var(--pa-rule-2); stroke-width: 1.2; stroke-dasharray: 6 4; }
-.pa-group-t      { font: italic 600 14px var(--font-display); fill: var(--pa-soft); }
+.pa-group-t      { font: 600 14px var(--font-display); fill: var(--pa-soft); }
 
 /* Soft tints of the palette for large shapes; text stays in theme ink */
 .f-teal-t    { fill: color-mix(in srgb, var(--pa-teal) 22%, var(--pa-paper)); }
@@ -415,12 +421,12 @@
 
 /* NESA structure charts and DFDs (js/nesa-diagrams.js) in the paper style.
    The symbols stay exactly as specified; they gain paper fills and a cut shadow. */
-.nesa-diagram .nd-svg { --nd-paper: #fffdf8; }
-:root[data-theme="dark"] .nesa-diagram .nd-svg { --nd-paper: #2b2721; }
+.nesa-diagram .nd-svg { --nd-paper: var(--pc-paper, #fffdf8); }
+:root[data-theme="dark"] .nesa-diagram .nd-svg { --nd-paper: var(--pc-paper, #2b2721); }
 .nesa-diagram .nd-box, .nesa-diagram .nd-store-fill, .nesa-diagram .nd-diamond {
-  filter: drop-shadow(0 1.5px 1.2px rgba(70,45,15,.28));
+  filter: drop-shadow(0 1.5px 1.2px var(--pc-shadow-drop, rgba(70,45,15,.28)));
 }
-:root[data-theme="dark"] .nesa-diagram .nd-box { filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.6)); }
+:root[data-theme="dark"] .nesa-diagram .nd-box { filter: drop-shadow(0 1.5px 1.5px var(--pc-shadow-drop, rgba(0,0,0,.6))); }
 .nesa-diagram .nd-box { fill: var(--nd-paper); stroke-width: 1.6; }
 .nesa-diagram .nd-root { fill: color-mix(in srgb, var(--pc-teal, #2a6f73) 22%, var(--nd-paper)); }
 .nesa-diagram .nd-module { rx: 4px; }
@@ -428,12 +434,54 @@
 .nesa-diagram .nd-entity { fill: var(--pc-sheet, #f4ecdb); }
 .nesa-diagram .nd-store-fill { fill: color-mix(in srgb, var(--pc-mustard, #e0a93b) 26%, var(--nd-paper)); }
 .nesa-diagram .nd-text { font: 500 14px var(--font-body); }
-.nesa-diagram .nd-note, .nesa-diagram .nd-flow-label { font: italic 600 13px var(--font-display); fill: var(--pc-ink-soft, #4a443b); }
+.nesa-diagram .nd-note, .nesa-diagram .nd-flow-label { font: 500 13px var(--font-body); fill: var(--pc-ink-soft, #4a443b); }
 .nesa-diagram .nd-flow { stroke-width: 1.6; }
 .nesa-diagram .nd-data { fill: var(--nd-paper); }
 #pa-defs .pa-rel-head { fill: none; stroke: var(--pc-ink, #1c1a17); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-#pa-defs .pa-inherit-head { fill: var(--pc-ink, #1c1a17); stroke: var(--pc-ink, #1c1a17); stroke-width: 1.5; stroke-linejoin: round; }
+#pa-defs .pa-inherit-head { fill: var(--pc-paper, #fbf7ee); stroke: var(--pc-ink, #1c1a17); stroke-width: 1.5; stroke-linejoin: round; }
 .pa-mult { font: 600 12.5px var(--font-mono); fill: var(--pa-ink); }
+
+/* ============================================================
+   EC symbols: Enterprise Computing notation (js/anim.js, "EC extensions")
+   System flowchart shapes reuse .pa-outline; these classes cover the
+   rest: graph edges, storyboards, schemas, network devices, Gantt tables.
+   ============================================================ */
+.pa-outline-thin { stroke: var(--pa-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.pa-dots         { fill: none; stroke: var(--pa-muted); stroke-width: 1.5; stroke-dasharray: 1.5 3; stroke-linecap: round; }
+.pa-link.is-telecom { stroke-linejoin: miter; }
+.pa-link.pa-nav  { stroke: var(--pa-ink); stroke-width: 1.3; }
+.pa-link.is-net  { stroke: var(--pa-plum); stroke-width: 1.7; stroke-dasharray: 1.5 4.5; }
+.pa-edge         { stroke: var(--pa-soft); stroke-width: 1.5; }
+.pa-edge-bg      { fill: var(--pa-stage); }
+.pa-dev          { stroke: var(--pa-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pa-dev.is-line  { fill: none; }
+.pa-dev.is-bold  { stroke-width: 2.8; }
+
+/* Gantt tables (s.ganttTable) */
+.pa-ghead        { fill: var(--pc-head, #1c1a17); }
+.pa-ghead-cell   { fill: none; stroke: var(--pc-head-line, rgba(251,247,238,.35)); stroke-width: 1; }
+.pa-ghead-t      { font: 500 13px var(--font-body); fill: var(--pc-head-on, #fbf7ee); }
+.pa-gshade       { fill: var(--pa-rule); opacity: .6; }
+.pa-grow         { fill: none; stroke: var(--pa-rule); stroke-width: 1; }
+.pa-grow.is-frame { stroke: var(--pa-rule-2); }
+.pa-gbox         { fill: var(--pa-paper); stroke: var(--pa-soft); stroke-width: 1; }
+.pa-gbox-line    { fill: none; stroke: var(--pa-ink); stroke-width: 1.5; stroke-linecap: round; }
+.pa-gmile        { fill: var(--pa-paper); stroke-width: 2; stroke-linejoin: round; }
+.pa-gmile.pa-tone-teal { stroke: var(--pa-teal); } .pa-gmile.pa-tone-plum { stroke: var(--pa-plum); }
+.pa-gmile.pa-tone-sage { stroke: var(--pa-sage); } .pa-gmile.pa-tone-terra { stroke: var(--pa-terra); }
+.pa-gmile.pa-tone-mustard { stroke: var(--pa-mustard); }
+.pa-dep.is-solid { stroke-dasharray: none; stroke: var(--pa-ink); stroke-width: 1.2; stroke-linejoin: miter; }
+.anim-svg text.pa-tx-teal { fill: var(--pa-teal); } .anim-svg text.pa-tx-plum { fill: var(--pa-plum); }
+.anim-svg text.pa-tx-sage { fill: var(--pa-sage); } .anim-svg text.pa-tx-terra { fill: var(--pa-terra); }
+.anim-svg text.pa-tx-mustard { fill: var(--pa-ink); }
+.anim-svg tspan.pa-tx-ink { fill: var(--pa-ink); font-weight: 600; }
+.pa-gbody         { fill: var(--pa-paper); }
+.f-teal-r    { fill: color-mix(in srgb, var(--pa-teal) 30%, var(--pa-paper)); }
+.f-plum-r    { fill: color-mix(in srgb, var(--pa-plum) 30%, var(--pa-paper)); }
+.f-sage-r    { fill: color-mix(in srgb, var(--pa-sage) 30%, var(--pa-paper)); }
+.f-terra-r   { fill: color-mix(in srgb, var(--pa-terra) 30%, var(--pa-paper)); }
+.f-mustard-r { fill: color-mix(in srgb, var(--pa-mustard) 45%, var(--pa-paper)); }
+.pa-glyph        { fill: none; stroke: var(--pa-ink); stroke-width: 1.4; stroke-linecap: round; }
 
 /* A wide still diagram scrolls inside its canvas; the hint says so */
 .figure-scrollhint {
@@ -444,3 +492,13 @@
 }
 .figure-scrollhint::after { content: " \2192"; }
 .figure-canvas.is-scrollable { scrollbar-width: auto; }
+
+/* site-config:start: this skin's diagram labels and smallest text sizes */
+/* Paper skin: labels set in the italic display serif */
+.pa-name, .pa-cert-title, .pa-eq, .pa-group-t { font-style: italic; }
+.pa-chip-t { font: italic 600 12.5px var(--font-display); }
+.nesa-diagram .nd-note, .nesa-diagram .nd-flow-label { font: italic 600 13px var(--font-display); }
+#pa-defs .pa-inherit-head { fill: var(--pc-ink, #1c1a17); }
+/* paper.css gives --pc-blush a light-mode value only, so keep the darker blush in dark mode */
+:root[data-theme="dark"] .anim, :root[data-theme="dark"] .anim-svg { --pa-blush: #d99c86; }
+/* site-config:end */
