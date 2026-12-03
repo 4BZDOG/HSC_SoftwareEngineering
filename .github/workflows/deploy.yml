@@ -6,10 +6,10 @@ on:
       - main
     paths:
       - 'index.html'
-      - 'topics/**/*.html'
+      - '404.html'
+      - 'topics/**'
       - 'css/**'
       - 'js/**'
-      - 'diagrams/**'
       - 'robots.txt'
       - 'sitemap.xml'
       - 'og-image.png'
@@ -38,8 +38,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -47,7 +45,7 @@ jobs:
       - name: Validate HTML structure
         run: |
           echo "✓ Validating HTML files..."
-          for file in index.html topics/*.html; do
+          for file in index.html 404.html topics/*.html; do
             if grep -q "<!DOCTYPE html>" "$file"; then
               echo "  ✓ $file"
             else
@@ -56,10 +54,28 @@ jobs:
             fi
           done
 
+      # Publish only the public site files, as the sister sites do. resources/ (NESA source text and
+      # the Course Specifications PDF), scripts/, diagrams/, the Markdown notes and the build tooling
+      # stay in the repository and are never uploaded. Pages link to resources/ on GitHub, not on the site.
+      - name: Stage public files
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html 404.html robots.txt sitemap.xml og-image.png _site/
+          cp -r topics css js _site/
+          echo "Staged files:"
+          find _site -type f | sort | sed 's/^/  /'
+          for banned in resources scripts diagrams .github .claude; do
+            if [ -e "_site/$banned" ]; then echo "FAIL: _site/$banned must not be published"; exit 1; fi
+          done
+          if find _site -name '*.pdf' | grep -q .; then
+            echo "FAIL: PDFs (NESA's Course Specifications) must not be published"; exit 1
+          fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
           retention-days: 5
 
       - name: Deploy to GitHub Pages
